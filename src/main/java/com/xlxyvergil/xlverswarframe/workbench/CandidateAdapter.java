@@ -14,16 +14,17 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraftforge.registries.ForgeRegistries;
 import java.util.*;
 
 /** Trusted server-thread operations. Read-only; inventory ownership is enforced by Lib. */
 public final class CandidateAdapter implements WorkbenchService {
     public static final CandidateAdapter INSTANCE = new CandidateAdapter();
-    private static final String ALLOW = "xlverswarframe_applicability", GROUP = "xlverswarframe_exclusive_group";
+    private static final String ALLOW = "xlverswarframe_applicability", ITEM = "item";
     private static final String UNLOCKED = "xlverswarframe_unlocked", CAPACITY = "xlverswarframe_capacity";
     private static final Set<String> COMMON = Set.of("series", "translationKey", "rarity", "icon", "modelPredicateValue", "xlvlib_attribute_modifiers");
     private static final Set<String> FRAME = Set.of(UNLOCKED, CAPACITY, "xlverswarframe_initial_polarities");
-    private static final Set<String> MOD = Set.of(ALLOW, GROUP, "slotGroups", "maxLevel", ModdingMetadata.JSON_KEY);
+    private static final Set<String> MOD = Set.of(ALLOW, ITEM, "slotGroups", "maxLevel", ModdingMetadata.JSON_KEY);
     private CandidateAdapter() {}
 
     public enum Status { OK, INVALID_HOST, UNKNOWN_VERSION, CORRUPT, LIMIT, UNKNOWN_CARD, INVALID_LEVEL,
@@ -56,7 +57,7 @@ public final class CandidateAdapter implements WorkbenchService {
         return parsed != null && !parsed.getPath().isEmpty() && parsed.toString().equals(id) ? id : null;
     }
     static Status applicability(JsonObject raw, String host) {
-        if (!supported(raw, false) || raw.has(GROUP) && fullId(raw.get(GROUP)) == null) return Status.UNSUPPORTED_DECLARATION;
+        if (!supported(raw, false) || !raw.has(ITEM) || fullId(raw.get(ITEM)) == null) return Status.UNSUPPORTED_DECLARATION;
         if (!raw.has(ALLOW)) return Status.OK;
         if (!raw.get(ALLOW).isJsonArray()) return Status.UNSUPPORTED_DECLARATION;
         boolean found = false;
@@ -150,7 +151,9 @@ public final class CandidateAdapter implements WorkbenchService {
             if (resolved.status() == StaticAttributeModifiers.Status.INVALID) return new Snapshot(Status.INVALID_ATTRIBUTES);
             contributions.add(new Contribution(i, def.id(), resolved));
             cards.add(card);
-            slots.add(new CandidateRules.Slot(unlocked, new CandidateRules.Card(def.id().toString(), fullId(raw.get(GROUP)),
+            var itemKey = ForgeRegistries.ITEMS.getKey(card.getItem());
+            if (itemKey == null) return new Snapshot(Status.UNKNOWN_CARD);
+            slots.add(new CandidateRules.Slot(unlocked, new CandidateRules.Card(def.id().toString(), itemKey.toString(),
                     kind, true, quote.actual(), bonus)));
         }
         return switch (CandidateRules.validate(slots, baseCapacity)) {

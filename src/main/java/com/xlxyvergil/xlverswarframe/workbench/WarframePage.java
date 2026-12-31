@@ -4,6 +4,7 @@ import com.xlxyvergil.xlverswarframe.Xlverswarframe;
 import com.xlxyvergil.xlverswarframe.content.WarframeItems;
 import com.xlxyvergil.xlverswarframe.content.WarframeVariants;
 import com.xlxyvergil.xlverswarframe.contract.WorkbenchService.Verdict;
+import com.xlxyvergil.xlverswarframe.equipment.UmbralSet;
 import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
 import com.xlxyvergil.xlvlib.modding.ModdingPolarity;
 import com.xlxyvergil.xlvlib.workbench.menu.NativeHostAdapter;
@@ -84,7 +85,14 @@ public final class WarframePage implements NativeHostAdapter {
         Map<Attribute, Double> flat = new LinkedHashMap<>(), scaled = new LinkedHashMap<>();
         add(flat, scaled, StaticAttributeModifiers.resolveFromJson(definition.id(),
                 WarframeVariants.FRAMES.rawJson(definition.id()), null));
-        for (var contribution : snapshot.contributions()) add(flat, scaled, contribution.attributes());
+        boolean umbral = UmbralSet.twoPieceActive(snapshot.contributions().stream()
+                .map(CandidateAdapter.Contribution::variant).toList());
+        for (var contribution : snapshot.contributions()) {
+            var attributes = umbral && UmbralSet.isMember(contribution.variant())
+                    ? UmbralSet.scale(contribution.attributes(), UmbralSet.TWO_PIECE_MULTIPLIER)
+                    : contribution.attributes();
+            add(flat, scaled, attributes);
+        }
         List<Stat> result = new ArrayList<>();
         for (var entry : flat.entrySet()) {
             if (Double.isFinite(entry.getValue()) && entry.getValue() != 0.0D)

@@ -3,9 +3,30 @@
   "translationKey": "item.xlverswarframe.mod_arcane_vital",
   "rarity": "minecraft:uncommon",
   "icon": "minecraft:item/emerald",
+  "item": "xlverswarframe:mod_arcane_vital",
   "modelPredicateValue": 4,
-  "slotGroups": ["xlverswarframe:arcane"],
+  "slotGroups": [
+    "xlverswarframe:arcane"
+  ],
   "maxLevel": 3,
-  "xlvlib_modding": {"polarity": "none", "capacityCost": 1, "capacityPerLevel": 0},
-  "xlvlib_attribute_modifiers": [{"id": "xlverswarframe:mod_arcane_vital/health", "key": "health", "attribute": "minecraft:generic.max_health", "operation": "add_value", "base": 2, "scaling": "fusion_rank", "display": {"color": "gold", "scale": 1, "format": "%.1f"}}]
+  "xlvlib_modding": {
+    "polarity": "none",
+    "capacityCost": 1,
+    "capacityPerLevel": 0
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:mod_arcane_vital/health",
+      "key": "health",
+      "attribute": "minecraft:generic.max_health",
+      "operation": "add_value",
+      "base": 2,
+      "scaling": "fusion_rank",
+      "display": {
+        "color": "gold",
+        "scale": 1,
+        "format": "%.1f"
+      }
+    }
+  ]
 }

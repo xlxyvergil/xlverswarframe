@@ -1,0 +1,44 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.steel_fiber",
+  "rarity": "minecraft:common",
+  "icon": "xlverswarframe:item/steel_fiber",
+  "item": "xlverswarframe:steel_fiber",
+  "modelPredicateValue": 7,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:steel_fiber/armor",
+      "key": "armor",
+      "attribute": "minecraft:generic.armor",
+      "operation": "add_multiplied_base",
+      "scaling": "per_rank",
+      "per_rank": [
+        0.09,
+        0.18,
+        0.27,
+        0.36,
+        0.45,
+        0.55,
+        0.64,
+        0.73,
+        0.82,
+        0.91,
+        1.0
+      ],
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

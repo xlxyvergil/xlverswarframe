@@ -34,15 +34,7 @@ final class EquipmentData extends SimpleContainer {
                 return;
             }
             if (tag.contains("item", 10)) {
-                CompoundTag serialized = tag.getCompound("item").copy();
-                boolean legacy = "xlverswarframe:test_warframe".equals(serialized.getString("id"));
-                if (legacy) serialized.putString("id", "xlverswarframe:warframe");
-                ItemStack item = ItemStack.of(serialized);
-                if (legacy && !item.isEmpty() && (item.getTag() == null
-                        || (!item.getTag().contains("xlcc_variant") && !item.getTag().contains("xlcc_series")))) {
-                    com.xlxyvergil.xlvlib.variant.plain.ItemVariantNbt.write(item,
-                            new net.minecraft.resources.ResourceLocation("xlverswarframe", "frame_alpha"), "warframe");
-                }
+                ItemStack item = ItemStack.of(tag.getCompound("item").copy());
                 if (item.isEmpty()) {
                     preserved = tag.copy();
                     return;

@@ -31,12 +31,13 @@ public final class WarframeClientBootstrap {
                         var def = com.xlxyvergil.xlverswarframe.content.WarframeVariants.frame(stack);
                         return def == null ? 0 : def.modelPredicateValue();
                     });
-            net.minecraft.client.renderer.item.ItemProperties.register(
-                    com.xlxyvergil.xlverswarframe.content.WarframeItems.WARFRAME_MOD.get(), predicate,
-                    (stack, level, entity, seed) -> {
-                        var def = com.xlxyvergil.xlverswarframe.content.WarframeVariants.mod(stack);
-                        return def == null ? 0 : def.modelPredicateValue();
-                    });
+            for (var modItem : com.xlxyvergil.xlverswarframe.content.WarframeItems.MOD_ITEMS) {
+                net.minecraft.client.renderer.item.ItemProperties.register(modItem.get(), predicate,
+                        (stack, level, entity, seed) -> {
+                            var def = com.xlxyvergil.xlverswarframe.content.WarframeVariants.mod(stack);
+                            return def == null ? 0 : def.modelPredicateValue();
+                        });
+            }
         });
     }
 }

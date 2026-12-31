@@ -6,6 +6,7 @@ import com.xlxyvergil.xlverswarframe.content.WarframeVariants;
 import com.xlxyvergil.xlverswarframe.contract.EquipmentService;
 import com.xlxyvergil.xlverswarframe.workbench.CandidateAdapter;
 import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
+import com.xlxyvergil.xlvlib.sets.SetEffects;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
@@ -148,8 +149,12 @@ public final class EquipmentRuntime implements EquipmentService {
             emit(player, applied, "frame/" + definition.id(), StaticAttributeModifiers.resolveFromJson(definition.id(), raw, null));
             var snapshot = CandidateAdapter.read(stack);
             if (snapshot.status() == CandidateAdapter.Status.OK) {
+                boolean umbral = SetEffects.live(player, UmbralSet.ID).count() >= UmbralSet.TWO_PIECE_COUNT;
                 for (var card : snapshot.contributions()) {
-                    emit(player, applied, "mod/" + card.slot() + "/" + card.variant(), card.attributes());
+                    var attributes = umbral && UmbralSet.isMember(card.variant())
+                            ? UmbralSet.scale(card.attributes(), UmbralSet.TWO_PIECE_MULTIPLIER)
+                            : card.attributes();
+                    emit(player, applied, "mod/" + card.slot() + "/" + card.variant(), attributes);
                 }
             }
         }
@@ -205,14 +210,27 @@ public final class EquipmentRuntime implements EquipmentService {
     }
 
     @SubscribeEvent public static void reload(OnDatapackSyncEvent event) {
-        if (event.getPlayer() == null) event.getPlayers().forEach(player -> { refresh(player); pushView(player); });
+        if (event.getPlayer() == null) event.getPlayers().forEach(player -> { WarframeSets.INSTANCE.refresh(player); pushView(player); });
     }
 
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) { refresh(player); pushView(player); }
+        if (event.getEntity() instanceof ServerPlayer player) { WarframeSets.INSTANCE.refresh(player); pushView(player); }
     }
 
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) { refresh(player); pushView(player); }
+        if (event.getEntity() instanceof ServerPlayer player) { WarframeSets.INSTANCE.refresh(player); pushView(player); }
+    }
+
+    // The demo set reads main/off-hand weapon cards; the registrant (this mod) owns that trigger.
+    @SubscribeEvent public static void equipmentChange(net.minecraftforge.event.entity.living.LivingEquipmentChangeEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+        if (event.getSlot() != net.minecraft.world.entity.EquipmentSlot.MAINHAND
+                && event.getSlot() != net.minecraft.world.entity.EquipmentSlot.OFFHAND) return;
+        if (!Objects.equals(weaponMods(event.getFrom()), weaponMods(event.getTo()))) WarframeSets.INSTANCE.refresh(player);
+    }
+
+    private static Object weaponMods(ItemStack stack) {
+        return stack != null && com.xlxyvergil.xlvlib.weapon.WeaponMods.hasModsKey(stack)
+                ? stack.getTag().get(com.xlxyvergil.xlvlib.weapon.WeaponMods.KEY) : null;
     }
 }

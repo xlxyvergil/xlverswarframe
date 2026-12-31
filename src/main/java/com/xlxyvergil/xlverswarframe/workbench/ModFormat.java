@@ -1,10 +1,13 @@
 package com.xlxyvergil.xlverswarframe.workbench;
 
 import com.xlxyvergil.xlvlib.modding.ModdingPolarity;
+import com.xlxyvergil.xlverswarframe.content.WarframeModItem;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.Item;
+import net.minecraftforge.registries.ForgeRegistries;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -72,10 +75,14 @@ final class ModFormat {
 
     // A card is a leaf, not a general inventory. Reject unknown extensions rather than strip them.
     static boolean validCard(CompoundTag item) {
-        if (item.size() != 3 || !"xlverswarframe:warframe_mod".equals(item.getString("id"))
-                || !item.contains("Count", Tag.TAG_BYTE) || item.getByte("Count") != 1
+        if (item.size() != 3 || !item.contains("Count", Tag.TAG_BYTE) || item.getByte("Count") != 1
                 || !(item.get("tag") instanceof CompoundTag tag) || !CARD_KEYS.containsAll(tag.getAllKeys())
                 || !"warframe_mod".equals(tag.getString("xlcc_series"))) return false;
+        String rawItem = item.getString("id");
+        ResourceLocation itemId = ResourceLocation.tryParse(rawItem);
+        if (itemId == null || !itemId.toString().equals(rawItem)) return false;
+        Item registered = ForgeRegistries.ITEMS.getValue(itemId);
+        if (!(registered instanceof WarframeModItem)) return false;
         String id = tag.getString("xlcc_variant");
         ResourceLocation parsed = ResourceLocation.tryParse(id);
         return parsed != null && parsed.toString().equals(id) && !parsed.getPath().isEmpty()

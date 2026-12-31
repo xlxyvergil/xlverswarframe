@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "xlverswarframe:item/steel_fiber"
+  },
+  "overrides": [
+    {"predicate": {"xlverswarframe:variant": 13}, "model": "xlverswarframe:item/umbral_fiber"}
+  ]
+}

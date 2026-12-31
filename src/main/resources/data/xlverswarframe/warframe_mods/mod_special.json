@@ -3,9 +3,16 @@
   "translationKey": "item.xlverswarframe.mod_special",
   "rarity": "minecraft:rare",
   "icon": "minecraft:item/paper",
+  "item": "xlverswarframe:mod_special",
   "modelPredicateValue": 3,
-  "slotGroups": ["xlverswarframe:special"],
+  "slotGroups": [
+    "xlverswarframe:special"
+  ],
   "maxLevel": 3,
-  "xlvlib_modding": {"polarity": "vazarin", "capacityCost": 3, "capacityPerLevel": 1},
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 3,
+    "capacityPerLevel": 1
+  },
   "xlvlib_attribute_modifiers": []
 }

@@ -3,9 +3,16 @@
   "translationKey": "item.xlverswarframe.mod_aura",
   "rarity": "minecraft:uncommon",
   "icon": "minecraft:item/paper",
+  "item": "xlverswarframe:mod_aura",
   "modelPredicateValue": 2,
-  "slotGroups": ["xlverswarframe:aura"],
+  "slotGroups": [
+    "xlverswarframe:aura"
+  ],
   "maxLevel": 3,
-  "xlvlib_modding": {"polarity": "none", "capacityCost": 2, "capacityPerLevel": 1},
+  "xlvlib_modding": {
+    "polarity": "none",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
   "xlvlib_attribute_modifiers": []
 }

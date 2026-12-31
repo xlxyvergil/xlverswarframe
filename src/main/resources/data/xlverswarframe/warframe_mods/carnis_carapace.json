@@ -1,0 +1,59 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.carnis_carapace",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/carnis_carapace",
+  "item": "xlverswarframe:carnis_carapace",
+  "modelPredicateValue": 10,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:carnis_carapace/armor",
+      "key": "armor",
+      "attribute": "minecraft:generic.armor",
+      "operation": "add_multiplied_base",
+      "scaling": "per_rank",
+      "per_rank": [
+        0.09,
+        0.18,
+        0.28,
+        0.37,
+        0.46,
+        0.55
+      ],
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:carnis_carapace/health",
+      "key": "health",
+      "attribute": "minecraft:generic.max_health",
+      "operation": "add_multiplied_base",
+      "scaling": "per_rank",
+      "per_rank": [
+        0.03,
+        0.07,
+        0.1,
+        0.13,
+        0.17,
+        0.2
+      ],
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

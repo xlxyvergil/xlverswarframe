@@ -1,0 +1,11 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.mod_special",
+  "rarity": "minecraft:rare",
+  "icon": "minecraft:item/paper",
+  "modelPredicateValue": 3,
+  "slotGroups": ["xlverswarframe:special"],
+  "maxLevel": 3,
+  "xlvlib_modding": {"polarity": "vazarin", "capacityCost": 3, "capacityPerLevel": 1},
+  "xlvlib_attribute_modifiers": []
+}

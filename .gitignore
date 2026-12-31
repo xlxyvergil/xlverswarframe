@@ -1,0 +1,31 @@
+# Gradle and IDE artifacts
+.gradle/
+build/
+out/
+*.class
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Local Minecraft run directories, test worlds, logs, and test bridge tokens
+run/
+run-*/
+logs/
+*.log
+dgui.token
+
+# Local state and temporary files
+.mcdev/
+.tmp/
+
+# Internal verification and agent handoff artifacts
+verification/
+C1_HANDOFF.md
+C2_HANDOFF.md
+C3_HANDOFF.md
+C4_HANDOFF.md
+C5_HANDOFF.md
+CONTRACT_HANDOFF.md
+D_VERIFICATION.md
+LIVE_VERIFICATION.md

@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {"layer0": "minecraft:item/paper"},
+  "overrides": [
+    {"predicate": {"xlverswarframe:variant": 1}, "model": "minecraft:item/paper"},
+    {"predicate": {"xlverswarframe:variant": 2}, "model": "minecraft:item/map"},
+    {"predicate": {"xlverswarframe:variant": 3}, "model": "minecraft:item/book"}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "members": [
+    {"card": "xlverswarframe:mod_normal", "slots": ["xlverswarframe:equipped"]},
+    {"card": "xlcustom:gladiator_might", "slots": ["xlvlib:main_hand", "xlvlib:off_hand"]}
+  ]
+}

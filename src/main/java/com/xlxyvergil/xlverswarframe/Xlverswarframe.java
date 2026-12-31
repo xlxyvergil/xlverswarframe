@@ -1,0 +1,27 @@
+package com.xlxyvergil.xlverswarframe;
+
+import com.xlxyvergil.xlverswarframe.content.WarframeItems;
+import com.xlxyvergil.xlverswarframe.equipment.EquipmentRuntime;
+import com.xlxyvergil.xlverswarframe.equipment.WarframeMenu;
+import com.xlxyvergil.xlverswarframe.equipment.WarframeNetwork;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+
+@Mod(Xlverswarframe.MODID)
+public class Xlverswarframe {
+    // [mc:fields]
+    public static final String MODID = "xlverswarframe";
+
+    public Xlverswarframe() {
+        IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
+        WarframeItems.ITEMS.register(bus);
+        com.xlxyvergil.xlverswarframe.content.WarframeVariants.FRAMES.directory();
+        com.xlxyvergil.xlverswarframe.workbench.BenchMenu.register();
+        com.xlxyvergil.xlverswarframe.equipment.WarframeSets.register();
+        WarframeMenu.MENUS.register(bus);
+        bus.addListener(EquipmentRuntime::register);
+        WarframeNetwork.register();
+        // [mc:init]
+    }
+}

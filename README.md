@@ -25,7 +25,7 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 - 顶部中央为战甲宿主槽；左侧“属性加成”列实时汇总战甲基础属性与已装卡牌加成（与武器改装页同一布局与风格）。
 - 复用 Lib 福马极化（普通/光环/特殊槽，点击极性图标弹出同一极性选择器，消耗 1 Forma）；战甲容量翻倍使用本模组自行注册的 `xlverswarframe:orokin_reactor`（奥罗金反应堆，基础容量 ×2，仅一次，光环额外容量不翻倍），获取方式与催化剂相同：下界要塞、堡垒遗迹四类与末地城宝箱独立 5% 几率各掉 1 个（池名 `xlverswarframe_orokin_reactor`）；武器改装仍使用 `xlvlib:orokin_catalyst`。
 - 光环容量规则：空槽 0；卡或槽任一为 none 时增加基础点数；双方极性相同 2×；不同 `floor(基础×4/5)`。
-- 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌 ID 去重（不同等级也不行）；示例赋能通过真实属性管线提供最大生命/护甲加成。
+- 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌物品 ID 去重（不同等级也不行）；规则已实现，当前数据包暂无光环卡与赋能卡，后续通过数据包新增。
 - 改装件接入 Lib 等级与内融核心系统：tooltip 与 XLCC 改装件一致（等级、极性、基础容量消耗、稀有度、槽位、限定：战甲模块、属性加成行、可换取 N 内融核心）；可在泰辛“出售”页换取内融核心，在“强化”页消耗内融核心升级。
 - 开发期只接受当前 12 槽 v2 装配格式；旧版、未知、损坏或超限数据保持只读，整件可取回，不会当作空槽拆卡。
 - 战甲 JSON 的 `xlverswarframe_initial_polarities` 与 `xlverswarframe_unlocked` 必须正好 12 项（索引 8 为光环槽默认极性，10..11 赋能必须 `none`）。
@@ -53,7 +53,7 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 
 ## 使用
 
-1. 战甲与卡牌可在创造模式的“Xlver‘s warframe”标签页获取；当前含 3 个战甲（Alpha、Beta 占位，Ash 按官方数据）与 13 张改装件（5 张占位 + 上述 8 张 Warframe MOD）。占位道具显示名沿用“战甲模块：名称 / 改装件：名称”，8 张 Warframe 卡直接使用官方中文名/英文名。
+1. 战甲与卡牌可在创造模式的“Xlver‘s warframe”标签页获取；当前含 1 个战甲（Ash 按官方数据）、8 张 Warframe MOD 与奥罗金反应堆；测试用占位卡与占位战甲（frame_alpha/frame_beta、mod_normal/aura/special/arcane_vital/arcane_ward）已删除。
 2. 生存背包“合成”标题左侧的小战甲图标用于展开/收起左侧战甲面板；快捷键默认未绑定，可在控制设置中绑定（绑定后按快捷键会打开背包并展开面板）。
 3. Alt + 左键拖动图标，松开保存本地偏移；配置界面可重置位置。位置只保存到客户端。
 4. 面板只负责穿脱战甲；先取下战甲，再放入泰辛工作台原生的“战甲改装”标签页。装备面板显示战甲名称、已装 MOD 数、暗影组合进度与“属性加成”列表：与工作台属性列同源，同属性合并显示，行数超过 5 行时显示右侧滚动条，支持滚轮与拖动滚动；悬停面板可查看详情。
@@ -64,15 +64,9 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 获取示例：
 
 ```mcfunction
-/give @s xlverswarframe:warframe{xlcc_variant:"xlverswarframe:frame_alpha",xlcc_series:"warframe"}
 /give @s xlverswarframe:warframe{xlcc_variant:"xlverswarframe:ash",xlcc_series:"warframe"}
 /give @s xlverswarframe:vitality{xlcc_variant:"xlverswarframe:vitality",xlcc_series:"warframe_mod",xlvlib_fusion_level:10}
 /give @s xlverswarframe:steel_fiber{xlcc_variant:"xlverswarframe:umbral_fiber",xlcc_series:"warframe_mod",xlvlib_fusion_level:10}
-/give @s xlverswarframe:mod_normal{xlcc_variant:"xlverswarframe:mod_normal",xlcc_series:"warframe_mod",xlvlib_fusion_level:0}
-/give @s xlverswarframe:mod_aura{xlcc_variant:"xlverswarframe:mod_aura",xlcc_series:"warframe_mod"}
-/give @s xlverswarframe:mod_special{xlcc_variant:"xlverswarframe:mod_special",xlcc_series:"warframe_mod"}
-/give @s xlverswarframe:mod_arcane_vital{xlcc_variant:"xlverswarframe:mod_arcane_vital",xlcc_series:"warframe_mod"}
-/give @s xlverswarframe:mod_arcane_ward{xlcc_variant:"xlverswarframe:mod_arcane_ward",xlcc_series:"warframe_mod"}
 /give @s xlvlib:forma 1
 /give @s xlverswarframe:orokin_reactor 1
 /give @s xlvlib:teshin_workbench
@@ -107,8 +101,7 @@ gradlew.bat build
 ## 当前限制
 
 - 这是可联调原型，不是完整战甲玩法或正式数值 / 美术。
-- 光环增容公式与极化已实现，但内置示例光环卡极性为 none；极性光环可后续通过数据包新增。
-- 赋能目前仅提供属性类效果（示例为最大生命/护甲），未实现触发型赋能或完整赋能图鉴。
+- 光环容量公式、极化与赋能槽规则已实现，当前数据包仅包含普通槽与特殊功能槽卡牌；光环卡与赋能卡（含触发型赋能）可后续通过数据包新增。
 - 原生页不提供右键拆分、拖拽分散、丢弃等交互（明确拒绝）；原版槽位路径被拦截，仅左键/Shift/数字键可用。
 - 已在 Forge 1.20.1 开发运行做后台双端与 GameTest 验证；独立生产 SRG 包安装、多玩家、高延迟、物理键鼠输入与第三方模组联动仍需后续验收。
 

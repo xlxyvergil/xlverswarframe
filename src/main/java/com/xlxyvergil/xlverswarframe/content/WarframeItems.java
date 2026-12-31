@@ -21,16 +21,8 @@ public final class WarframeItems {
     public static final RegistryObject<Item> CARNIS_CARAPACE = ITEMS.register("carnis_carapace", WarframeModItem::new);
     public static final RegistryObject<Item> ARMORED_AGILITY = ITEMS.register("armored_agility", WarframeModItem::new);
 
-    // Placeholder fixture cards, each its own item so they follow the same item-identity conflict rule.
-    public static final RegistryObject<Item> MOD_NORMAL = ITEMS.register("mod_normal", WarframeModItem::new);
-    public static final RegistryObject<Item> MOD_AURA = ITEMS.register("mod_aura", WarframeModItem::new);
-    public static final RegistryObject<Item> MOD_SPECIAL = ITEMS.register("mod_special", WarframeModItem::new);
-    public static final RegistryObject<Item> MOD_ARCANE_VITAL = ITEMS.register("mod_arcane_vital", WarframeModItem::new);
-    public static final RegistryObject<Item> MOD_ARCANE_WARD = ITEMS.register("mod_arcane_ward", WarframeModItem::new);
-
     public static final List<RegistryObject<Item>> MOD_ITEMS = List.of(
-            VITALITY, STEEL_FIBER, RUSH, GLADIATOR_AEGIS, CARNIS_CARAPACE, ARMORED_AGILITY,
-            MOD_NORMAL, MOD_AURA, MOD_SPECIAL, MOD_ARCANE_VITAL, MOD_ARCANE_WARD);
+            VITALITY, STEEL_FIBER, RUSH, GLADIATOR_AEGIS, CARNIS_CARAPACE, ARMORED_AGILITY);
 
     /** 战甲专用的容量翻倍材料，由本模组自行注册，战利品箱获取。 */
     public static final RegistryObject<Item> REACTOR = ITEMS.register("orokin_reactor",

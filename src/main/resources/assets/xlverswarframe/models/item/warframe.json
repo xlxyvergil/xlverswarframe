@@ -1,9 +1,7 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": {"layer0": "minecraft:item/iron_chestplate"},
+  "textures": {"layer0": "minecraft:item/netherite_chestplate"},
   "overrides": [
-    {"predicate": {"xlverswarframe:variant": 1}, "model": "minecraft:item/iron_chestplate"},
-    {"predicate": {"xlverswarframe:variant": 2}, "model": "minecraft:item/golden_chestplate"},
     {"predicate": {"xlverswarframe:variant": 3}, "model": "minecraft:item/netherite_chestplate"}
   ]
 }

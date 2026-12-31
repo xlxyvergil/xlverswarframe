@@ -1,50 +1,63 @@
 # Xlver‘s warframe
 
-Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 联调原型。
+Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 开发版。
 
-一个面向 XLVLib 的战甲装备与改装原型：玩家穿戴战甲，战甲内部安装 MOD；战甲和 MOD 均由数据包 JSON 定义，并通过独立玩家槽位、泰辛工作台改装页和组合计数接入现有系统。
+一个面向 XLVLib 的战甲装备与改装原型：玩家穿戴战甲，战甲内部安装 MOD/赋能；战甲和卡牌均由数据包 JSON 定义。泰辛工作台的“战甲改装”是向 Lib 注册的原生标签页，与武器改装共用同一套模块化布局、极性和材料流程。
 
 ## 依赖
 
 - Minecraft 1.20.1
 - Forge 47.4.13
 - Java 17
-- XLVLib 0.5.6 及以上（必需，独立仓库：[xlxyvergil/tcclib](https://github.com/xlxyvergil/tcclib)）
+- XLVLib **0.5.7** 及以上（必需，独立仓库：[xlxyvergil/tcclib](https://github.com/xlxyvergil/tcclib)）
 
 安装时客户端和服务端均需同时安装本模组与 XLVLib 生产包。XLVLib 生产包已包含必要的 Fused Critical 和 SimpleBedrockModel。本模组不要求 Curios、L2Tabs、XLCustom 或 TaCZ。
 
 ## 已实现
 
-- 独立玩家战甲装备槽；槽中战甲及内部 MOD 在死亡后永久保留，与 `keepInventory` 无关。
-- 一个 `warframe` 宿主承载全部战甲变体，一个 `warframe_mod` 宿主承载全部战甲 MOD 变体。
-- 变体 JSON 定义基础属性、初始槽位极性；MOD 复用现有容量、极性和融合等级定义。
-- 8 个普通槽、1 个光环槽、1 个特殊功能槽，以及完整候选、容量、重复和互斥校验。
-- 泰辛工作台独立战甲改装页，支持真实物品交换、服务端校验、失败回滚与关闭返还。
-- 指定装备来源的组合去重计数；演示组合可独立以一件生效。
-- 变更驱动的属性刷新，不每 Tick 扫描战甲槽，不操作整个玩家的 capability 生命周期。
+- 独立玩家战甲装备槽；槽中战甲及内部卡牌在死亡后永久保留，与 `keepInventory` 无关。
+- 一个 `warframe` 宿主承载全部战甲变体，一个 `warframe_mod` 宿主承载全部战甲卡牌变体（普通 / 光环 / 特殊功能 / 赋能）。
+- 泰辛工作台原生“战甲改装”标签页：与购买、出售、强化、武器改装共用同一屏幕和标签条，不打开独立页面，也没有返回按钮。
+- 12 个槽位（逻辑索引：普通 0..7、光环 8、特殊 9、赋能 10..11）：
+  - 第一行：光环、特殊功能、赋能 1、赋能 2；
+  - 第二、三行：普通 1..8。
+- 顶部中央为战甲宿主槽；左侧“属性加成”列实时汇总战甲基础属性与已装卡牌加成（与武器改装页同一布局与风格）。
+- 复用 Lib 福马极化（普通/光环/特殊槽，点击极性图标弹出同一极性选择器，消耗 1 Forma）和奥罗金催化剂容量翻倍（基础容量 ×2，仅一次，光环额外容量不翻倍，消耗 1 个 `xlvlib:orokin_catalyst`）。本库没有独立“反应堆”物品，按实际已有的容量翻倍材料复用。
+- 光环容量规则：空槽 0；卡或槽任一为 none 时增加基础点数；双方极性相同 2×；不同 `floor(基础×4/5)`。
+- 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌 ID 去重（不同等级也不行）；示例赋能通过真实属性管线提供最大生命/护甲加成。
+- 开发期只接受当前 12 槽 v2 装配格式；旧版、未知、损坏或超限数据保持只读，整件可取回，不会当作空槽拆卡。
+- 战甲 JSON 的 `xlverswarframe_initial_polarities` 与 `xlverswarframe_unlocked` 必须正好 12 项（索引 8 为光环槽默认极性，10..11 赋能必须 `none`）。
+- 组合计数与变更驱动属性刷新；不每 Tick 扫描战甲槽，不操作整个玩家的 capability 生命周期。
 
 ## 使用
 
-1. 演示战甲及卡牌可在创造页获取；当前包含 2 个战甲和 3 张 MOD，数值与图标均为测试内容。
-2. 生存背包“合成”标题左侧的战甲图标打开装备页。快捷键默认未绑定，可在控制设置中绑定“打开战甲装备页”。
-3. Alt + 左键拖动图标，松开保存本地偏移；模组配置界面可重置位置。位置只保存到客户端，不写入服务端装备数据。
-4. 装备页只负责穿脱战甲，不拆装内部 MOD。先取下战甲，再放入泰辛工作台的“战甲改装”页。
-5. 工作台支持左键整栈交换、Shift 和数字键路径。内部 MOD 随真实战甲物品保存，不是第二份可独立取走的展示副本。
+1. 战甲与卡牌可在创造模式的“Xlver‘s warframe”标签页获取；当前含 2 个战甲、3 张普通/光环/特殊功能改装件、2 个赋能改装件，数值与图标为开发期占位内容。道具显示名统一为“战甲模块：名称”和“改装件：名称”。
+2. 生存背包“合成”标题左侧的战甲图标打开装备页；快捷键默认未绑定，可在控制设置中绑定。
+3. Alt + 左键拖动图标，松开保存本地偏移；配置界面可重置位置。位置只保存到客户端。
+4. 装备页只负责穿脱战甲。先取下战甲，再放入泰辛工作台原生的“战甲改装”标签页。
+5. 改装页把战甲卡放入顶部宿主后，可点击/Shift 放入卡牌；点击槽左侧极性图标用福马改极性；点击“奥罗金催化剂”按钮翻倍基础容量（需背包持有材料）。
+6. 切换其他标签页不会丢失已放入的宿主与卡牌；关闭界面时各页宿主只归还一次。
 
 获取示例：
 
 ```mcfunction
 /give @s xlverswarframe:warframe{xlcc_variant:"xlverswarframe:frame_alpha",xlcc_series:"warframe"}
-/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_normal",xlcc_series:"warframe_mod",xlvlib_fusion_level:3}
+/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_normal",xlcc_series:"warframe_mod",xlvlib_fusion_level:0}
+/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_aura",xlcc_series:"warframe_mod"}
+/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_special",xlcc_series:"warframe_mod"}
+/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_arcane_vital",xlcc_series:"warframe_mod"}
+/give @s xlverswarframe:warframe_mod{xlcc_variant:"xlverswarframe:mod_arcane_ward",xlcc_series:"warframe_mod"}
+/give @s xlvlib:forma 1
+/give @s xlvlib:orokin_catalyst 1
 /give @s xlvlib:teshin_workbench
 ```
 
 ## 构建
 
-要求 Gradle 8.8 / ForgeGradle 6.0.54 与 Java 17。构建前需要同一批次的 XLVLib official-mapped `devJar`（0.5.6）：
+要求 Gradle 8.8 / ForgeGradle 6.0.54 与 Java 17。构建前需要同一批次的 XLVLib official-mapped `devJar`（0.5.7）：
 
-- 默认路径：`../../../TCCLib/TCCLib 1.20.1/tcclib/build/devlibs/xlvlib-0.5.6-1.20.1.jar`
-- 或用 `-PxlvlibDevJar=/absolute/path/to/xlvlib-0.5.6-1.20.1.jar` 指定。
+- 默认路径：`../../../TCCLib/TCCLib 1.20.1/tcclib/build/devlibs/xlvlib-0.5.7-1.20.1.jar`
+- 或用 `-PxlvlibDevJar=/absolute/path/to/xlvlib-0.5.7-1.20.1.jar` 指定。
 
 ```sh
 # Windows
@@ -54,7 +67,7 @@ gradlew.bat build
 ./gradlew build
 ```
 
-产物为 `build/libs/xlverswarframe-0.1.0.jar`。生产包不内嵌 XLVLib，安装时需分别提供本模组与 XLVLib 生产包。
+产物为 `build/libs/xlverswarframe-0.1.0.jar`。生产包不内嵌 XLVLib，安装时需分别提供本模组与 XLVLib 0.5.7 生产包。
 
 开发运行：
 
@@ -68,10 +81,12 @@ gradlew.bat build
 ## 当前限制
 
 - 这是可联调原型，不是完整战甲玩法或正式数值 / 美术。
-- 两个赋能槽及赋能效果尚未实现；有极性光环、付费极化和最终经济规则未开放。
-- 工作台右键拆分、拖分、丢弃等未支持交互会明确拒绝。
-- 已通过构建、纯逻辑测试和真实双端基础用例；实际整合包、多玩家、高延迟及所有异常情况仍需继续验证。
-- 未知或损坏的内部装配会保留原物品并禁止继续改写，不会当作空槽强行拆出卡片。
+- 光环增容公式与极化已实现，但内置示例光环卡极性为 none；极性光环可后续通过数据包新增。
+- 赋能目前仅提供属性类效果（示例为最大生命/护甲），未实现触发型赋能或完整赋能图鉴。
+- 原生页不提供右键拆分、拖拽分散、丢弃等交互（明确拒绝）；原版槽位路径被拦截，仅左键/Shift/数字键可用。
+- 已在 Forge 1.20.1 开发运行做后台双端与 GameTest 验证；独立生产 SRG 包安装、多玩家、高延迟、物理键鼠输入与第三方模组联动仍需后续验收。
+
+本仓库只包含源码、构建配置与玩家说明；本地验证世界、运行目录、测试桥、内部交接与验证报告不随仓库发布。
 
 ## 许可证
 

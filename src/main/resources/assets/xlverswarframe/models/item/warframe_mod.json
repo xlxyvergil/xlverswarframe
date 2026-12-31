@@ -4,6 +4,8 @@
   "overrides": [
     {"predicate": {"xlverswarframe:variant": 1}, "model": "minecraft:item/paper"},
     {"predicate": {"xlverswarframe:variant": 2}, "model": "minecraft:item/map"},
-    {"predicate": {"xlverswarframe:variant": 3}, "model": "minecraft:item/book"}
+    {"predicate": {"xlverswarframe:variant": 3}, "model": "minecraft:item/book"},
+    {"predicate": {"xlverswarframe:variant": 4}, "model": "minecraft:item/emerald"},
+    {"predicate": {"xlverswarframe:variant": 5}, "model": "minecraft:item/diamond"}
   ]
 }

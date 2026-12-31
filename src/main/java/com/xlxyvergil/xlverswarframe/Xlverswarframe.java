@@ -17,7 +17,7 @@ public class Xlverswarframe {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         WarframeItems.ITEMS.register(bus);
         com.xlxyvergil.xlverswarframe.content.WarframeVariants.FRAMES.directory();
-        com.xlxyvergil.xlverswarframe.workbench.BenchMenu.register();
+        com.xlxyvergil.xlverswarframe.workbench.WarframePage.register();
         com.xlxyvergil.xlverswarframe.equipment.WarframeSets.register();
         WarframeMenu.MENUS.register(bus);
         bus.addListener(EquipmentRuntime::register);

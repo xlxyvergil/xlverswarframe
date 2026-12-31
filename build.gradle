@@ -81,7 +81,7 @@ repositories {
 
 // Lib's devJar has official classes but embeds production SRG dependencies.
 // Preserve its manifest and refmap; replace only the nested jars on the dev classpath.
-def libDev = file(providers.gradleProperty('xlvlibDevJar').getOrElse('../../../TCCLib/TCCLib 1.20.1/tcclib/build/devlibs/xlvlib-0.5.6-1.20.1.jar'))
+def libDev = file(providers.gradleProperty('xlvlibDevJar').getOrElse('../../../TCCLib/TCCLib 1.20.1/tcclib/build/devlibs/xlvlib-0.5.7-1.20.1.jar'))
 def devLib = tasks.register('prepareXlvlibDev', Jar) {
     archiveFileName = libDev.name
     destinationDirectory = layout.buildDirectory.dir('devlibs')

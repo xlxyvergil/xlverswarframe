@@ -9,9 +9,10 @@ public final class CandidateRules {
     public static final int NORMAL_SLOTS = 8;
     public static final int AURA_SLOT = 8;
     public static final int SPECIAL_SLOT = 9;
-    public static final int SLOT_COUNT = 10;
+    public static final int ARCANE_START = 10;
+    public static final int SLOT_COUNT = 12;
 
-    public enum Kind { NORMAL, AURA, SPECIAL }
+    public enum Kind { NORMAL, AURA, SPECIAL, ARCANE }
     public enum Result { ACCEPT, INVALID, OVER_CAPACITY }
 
     /** Resolved server-side definition; IDs and costs must never be accepted from a client. */
@@ -28,7 +29,7 @@ public final class CandidateRules {
      * do not specify game balance. No inputs are retained or modified.
      */
     public static Result validate(List<Slot> slots, long baseCapacity) {
-        if (slots == null || slots.size() != SLOT_COUNT || baseCapacity < 0 || baseCapacity > 999_999) {
+        if (slots == null || slots.size() != SLOT_COUNT || baseCapacity < 0 || baseCapacity > 1_999_998) {
             return Result.INVALID;
         }
         Set<String> ids = new HashSet<>();
@@ -43,15 +44,17 @@ public final class CandidateRules {
             if (!slot.unlocked() || card.id() == null || card.id().isBlank()
                     || card.kind() == null || !card.applicable()
                     || card.cost() < 0 || card.cost() > 999_999
-                    || card.auraCapacity() < 0 || card.auraCapacity() > 999_999
+                    || card.auraCapacity() < 0 || card.auraCapacity() > 1_999_998
                     || !ids.add(card.id())) return Result.INVALID;
             String group = card.exclusiveGroup();
             if (group != null && (group.isBlank() || !groups.add(group))) return Result.INVALID;
             if (i == AURA_SLOT) {
                 if (card.kind() != Kind.AURA || card.cost() != 0) return Result.INVALID;
                 capacity += card.auraCapacity();
+            } else if (i >= ARCANE_START) {
+                if (card.kind() != Kind.ARCANE || card.cost() != 0 || card.auraCapacity() != 0) return Result.INVALID;
             } else {
-                if (card.auraCapacity() != 0 || card.kind() == Kind.AURA
+                if (card.auraCapacity() != 0 || card.kind() == Kind.AURA || card.kind() == Kind.ARCANE
                         || (i == SPECIAL_SLOT && card.kind() != Kind.SPECIAL)) return Result.INVALID;
                 used += card.cost();
             }

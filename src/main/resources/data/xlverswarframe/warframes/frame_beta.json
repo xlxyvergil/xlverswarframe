@@ -4,7 +4,7 @@
   "rarity": "minecraft:uncommon",
   "icon": "minecraft:item/golden_chestplate",
   "modelPredicateValue": 2,
-  "xlverswarframe_initial_polarities": ["none", "vazarin", "none", "none", "none", "none", "none", "none", "none", "none"],
+  "xlverswarframe_initial_polarities": ["none", "vazarin", "none", "none", "none", "none", "none", "none", "none", "none", "none", "none"],
   "xlvlib_attribute_modifiers": [
     {"id": "xlverswarframe:frame_beta/armor", "key": "armor", "attribute": "minecraft:generic.armor", "operation": "add_value", "base": 2, "scaling": "flat"}
   ]

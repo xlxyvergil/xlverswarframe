@@ -9,14 +9,14 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 
-/** V1: sparse maps keyed by one decimal slot digit. Never normalize unreadable data. */
+/** Current 12-slot v2 format only; anything else stays read-only. Never normalize unreadable data. */
 final class ModFormat {
     static final String KEY = "xlverswarframe_mods";
     static final String LEVEL = "xlvlib_fusion_level";
     private static final Set<String> CARD_KEYS = Set.of("xlcc_variant", "xlcc_series", LEVEL);
     enum State { OK, UNKNOWN_VERSION, CORRUPT, LIMIT }
-    record Data(State state, Map<Integer, CompoundTag> cards, Map<Integer, ModdingPolarity> overrides) {
-        private Data(State state) { this(state, Map.of(), Map.of()); }
+    record Data(State state, Map<Integer, CompoundTag> cards, Map<Integer, ModdingPolarity> overrides, boolean catalyzed) {
+        private Data(State state) { this(state, Map.of(), Map.of(), false); }
     }
     private ModFormat() {}
 
@@ -50,13 +50,16 @@ final class ModFormat {
         if (!bounded(host)) return new Data(State.LIMIT);
         if (!host.contains(KEY)) return new Data(State.OK);
         if (!(host.get(KEY) instanceof CompoundTag root) || !root.contains("version", Tag.TAG_INT)) return new Data(State.CORRUPT);
-        if (root.getInt("version") != 1) return new Data(State.UNKNOWN_VERSION);
-        if (root.size() != 3 || !(root.get("cards") instanceof CompoundTag cards)
+        int version = root.getInt("version");
+        if (version != 2) return new Data(State.UNKNOWN_VERSION);
+        if (!root.contains("catalyzed", Tag.TAG_BYTE)
+                || (root.getByte("catalyzed") & ~1) != 0) return new Data(State.CORRUPT);
+        if (root.size() != 4 || !(root.get("cards") instanceof CompoundTag cards)
                 || !(root.get("overrides") instanceof CompoundTag overrides)) return new Data(State.CORRUPT);
         Map<Integer, CompoundTag> items = new HashMap<>();
         Map<Integer, ModdingPolarity> polarities = new HashMap<>();
         for (String key : cards.getAllKeys()) {
-            if (!key.matches("[0-9]") || !(cards.get(key) instanceof CompoundTag item) || !validCard(item)) return new Data(State.CORRUPT);
+            if (!key.matches("[0-9]|1[01]") || !(cards.get(key) instanceof CompoundTag item) || !validCard(item)) return new Data(State.CORRUPT);
             items.put(Integer.parseInt(key), item.copy());
         }
         for (String key : overrides.getAllKeys()) {
@@ -64,7 +67,7 @@ final class ModFormat {
             if (!key.matches("[0-9]") || polarity == null || !polarity.isSelectable()) return new Data(State.CORRUPT);
             polarities.put(Integer.parseInt(key), polarity);
         }
-        return new Data(State.OK, Map.copyOf(items), Map.copyOf(polarities));
+        return new Data(State.OK, Map.copyOf(items), Map.copyOf(polarities), root.getBoolean("catalyzed"));
     }
 
     // A card is a leaf, not a general inventory. Reject unknown extensions rather than strip them.
@@ -80,15 +83,17 @@ final class ModFormat {
     }
 
     /** Prepare a detached tag only; registry and complete gameplay checks still required. */
-    static CompoundTag stage(CompoundTag host, Map<Integer, CompoundTag> items, Map<Integer, ModdingPolarity> overrides) {
-        if (read(host).state() != State.OK || items.size() > 10 || overrides.size() > 10) return null;
+    static CompoundTag stage(CompoundTag host, Map<Integer, CompoundTag> items, Map<Integer, ModdingPolarity> overrides, boolean catalyzed) {
+        if (read(host).state() != State.OK || items.size() > CandidateRules.SLOT_COUNT
+                || overrides.size() > CandidateRules.ARCANE_START) return null;
         CompoundTag root = new CompoundTag(), cards = new CompoundTag(), polarities = new CompoundTag();
         for (var entry : items.entrySet()) {
             if (!bounded(entry.getValue()) || !validCard(entry.getValue())) return null;
             cards.put(entry.getKey().toString(), entry.getValue().copy());
         }
         overrides.forEach((slot, value) -> polarities.putString(slot.toString(), value.id()));
-        root.putInt("version", 1);
+        root.putInt("version", 2);
+        root.putBoolean("catalyzed", catalyzed);
         root.put("cards", cards);
         root.put("overrides", polarities);
         CompoundTag staged = host.copy();

@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import java.util.*;
 
-/** Trusted server-thread operations. Neither validation nor commit proves inventory ownership. */
+/** Trusted server-thread operations. Read-only; inventory ownership is enforced by Lib. */
 public final class CandidateAdapter implements WorkbenchService {
     public static final CandidateAdapter INSTANCE = new CandidateAdapter();
     private static final String ALLOW = "xlverswarframe_applicability", GROUP = "xlverswarframe_exclusive_group";
@@ -27,19 +27,21 @@ public final class CandidateAdapter implements WorkbenchService {
     private CandidateAdapter() {}
 
     public enum Status { OK, INVALID_HOST, UNKNOWN_VERSION, CORRUPT, LIMIT, UNKNOWN_CARD, INVALID_LEVEL,
-        INVALID_LAYOUT, UNSUPPORTED_DECLARATION, POLARIZED_AURA, INAPPLICABLE, LOCKED, INVALID_ATTRIBUTES,
-        INVALID_CONFIGURATION, OVER_CAPACITY, STALE, NO_SPACE }
+        INVALID_LAYOUT, UNSUPPORTED_DECLARATION, INAPPLICABLE, LOCKED, INVALID_ATTRIBUTES,
+        INVALID_CONFIGURATION, OVER_CAPACITY }
     public record Contribution(int slot, ResourceLocation variant, StaticAttributeModifiers.Result attributes) {}
     public record Snapshot(Status status, List<ItemStack> cards, Map<Integer, ModdingPolarity> overrides,
                            List<ModdingPolarity> polarities, List<Contribution> contributions,
-                           long used, long capacity, int unlockedMask) {
+                           long used, long capacity, int unlockedMask, boolean catalyzed,
+                           List<ModdingCapacity.SlotQuote> quotes, long auraBonus) {
         public Snapshot {
             cards = copy(cards);
             overrides = Map.copyOf(overrides);
             polarities = List.copyOf(polarities);
             contributions = List.copyOf(contributions);
+            quotes = List.copyOf(quotes);
         }
-        private Snapshot(Status error) { this(error, List.of(), Map.of(), List.of(), List.of(), 0, 0, 0); }
+        private Snapshot(Status error) { this(error, List.of(), Map.of(), List.of(), List.of(), 0, 0, 0, false, List.of(), 0); }
         private static List<ItemStack> copy(List<ItemStack> items) { return items.stream().map(ItemStack::copy).toList(); }
         @Override public List<ItemStack> cards() { return copy(cards); }
     }
@@ -93,16 +95,18 @@ public final class CandidateAdapter implements WorkbenchService {
         if (!supported(layout, true)) return new Snapshot(Status.UNSUPPORTED_DECLARATION);
         var defaults = WarframeVariants.initialPolarities(host);
         int capacity = integer(layout.get(CAPACITY), (int) ModdingCapacity.BASE_CAPACITY);
-        if (defaults.size() != 10 || capacity < 0 || capacity > ModdingCapacity.MAX_COST) return new Snapshot(Status.INVALID_LAYOUT);
+        if (defaults.size() != CandidateRules.SLOT_COUNT || capacity < 0 || capacity > ModdingCapacity.MAX_COST) return new Snapshot(Status.INVALID_LAYOUT);
         var polarities = effective(defaults, stored.overrides());
         JsonElement unlocks = layout.get(UNLOCKED);
-        if (unlocks != null && (!unlocks.isJsonArray() || unlocks.getAsJsonArray().size() != 10)) return new Snapshot(Status.INVALID_LAYOUT);
+        if (unlocks != null && (!unlocks.isJsonArray() || unlocks.getAsJsonArray().size() != CandidateRules.SLOT_COUNT)) return new Snapshot(Status.INVALID_LAYOUT);
+        long baseCapacity = stored.catalyzed() ? 2L * capacity : capacity;
+        List<ModdingCapacity.SlotQuote> quotes = new ArrayList<>();
         List<CandidateRules.Slot> slots = new ArrayList<>();
         List<ItemStack> cards = new ArrayList<>();
         List<Contribution> contributions = new ArrayList<>();
         for (int i = 0; i < CandidateRules.SLOT_COUNT; i++) {
             boolean unlocked = true;
-            if (unlocks != null) {
+            if (unlocks != null && i < unlocks.getAsJsonArray().size()) {
                 JsonElement flag = unlocks.getAsJsonArray().get(i);
                 if (!flag.isJsonPrimitive() || !flag.getAsJsonPrimitive().isBoolean()) return new Snapshot(Status.INVALID_LAYOUT);
                 unlocked = flag.getAsBoolean();
@@ -111,6 +115,7 @@ public final class CandidateAdapter implements WorkbenchService {
             if (!unlocked && (saved != null || stored.overrides().containsKey(i))) return new Snapshot(Status.LOCKED);
             if (saved == null) {
                 cards.add(ItemStack.EMPTY);
+                quotes.add(ModdingCapacity.SlotQuote.EMPTY);
                 slots.add(new CandidateRules.Slot(unlocked, null));
                 continue;
             }
@@ -126,36 +131,41 @@ public final class CandidateAdapter implements WorkbenchService {
                 case "xlvlib:normal" -> CandidateRules.Kind.NORMAL;
                 case "xlverswarframe:aura" -> CandidateRules.Kind.AURA;
                 case "xlverswarframe:special" -> CandidateRules.Kind.SPECIAL;
+                case "xlverswarframe:arcane" -> CandidateRules.Kind.ARCANE;
                 default -> null;
             };
             ModdingMetadata meta = ModdingMetadata.fromDefinitionJson(raw);
             if (kind == null || meta == null || raw.getAsJsonObject(ModdingMetadata.JSON_KEY).size() != 3) return new Snapshot(Status.UNSUPPORTED_DECLARATION);
             boolean aura = kind == CandidateRules.Kind.AURA;
-            if (aura && (!meta.polarity().isNone() || !polarities.get(i).isNone())) return new Snapshot(Status.POLARIZED_AURA);
+            boolean arcane = kind == CandidateRules.Kind.ARCANE;
+            if (arcane && !meta.polarity().isNone()) return new Snapshot(Status.INVALID_CONFIGURATION);
             Rarity rarity = card.getRarity();
             FusionData fusion = fusion(card.getTag(), def.maxLevel(), rarity, FusionUpgradeUtil.getEBC(rarity));
             if (fusion == null || integer(raw.get("maxLevel"), 0) != def.maxLevel()) return new Snapshot(Status.INVALID_LEVEL);
             long base = ModdingCapacity.baseCost(meta, fusion.level() + 1);
-            long cost = ModdingCapacity.quote(base, meta.polarity(), polarities.get(i), true).actual();
+            var quote = ModdingCapacity.quote(base, meta.polarity(), polarities.get(i), !aura && !arcane);
+            quotes.add(quote);
+            long bonus = aura ? auraBonus(base, meta.polarity(), polarities.get(i)) : 0;
             var resolved = StaticAttributeModifiers.resolveFromJson(def.id(), raw, fusion);
             if (resolved.status() == StaticAttributeModifiers.Status.INVALID) return new Snapshot(Status.INVALID_ATTRIBUTES);
             contributions.add(new Contribution(i, def.id(), resolved));
             cards.add(card);
             slots.add(new CandidateRules.Slot(unlocked, new CandidateRules.Card(def.id().toString(), fullId(raw.get(GROUP)),
-                    kind, allowed == Status.OK, aura ? 0 : cost, aura ? cost : 0)));
+                    kind, true, quote.actual(), bonus)));
         }
-        return switch (CandidateRules.validate(slots, capacity)) {
+        return switch (CandidateRules.validate(slots, baseCapacity)) {
             case INVALID -> new Snapshot(Status.INVALID_CONFIGURATION);
             case OVER_CAPACITY -> new Snapshot(Status.OVER_CAPACITY);
             case ACCEPT -> {
-                long used = 0, total = capacity;
+                long used = 0, total = baseCapacity;
                 int mask = 0;
                 for (int i = 0; i < slots.size(); i++) {
                     if (slots.get(i).unlocked()) mask |= 1 << i;
                     var card = slots.get(i).card();
                     if (card != null) { used += card.cost(); total += card.auraCapacity(); }
                 }
-                yield new Snapshot(Status.OK, cards, stored.overrides(), polarities, contributions, used, total, mask);
+                yield new Snapshot(Status.OK, cards, stored.overrides(), polarities, contributions, used, total, mask,
+                        stored.catalyzed(), quotes, total - baseCapacity);
             }
         };
     }
@@ -179,31 +189,9 @@ public final class CandidateAdapter implements WorkbenchService {
         };
     }
 
-    /** One tag swap on success. Server session supplies owned cards and pays any polarization cost.
-     * For previews call on a detached host copy. This never moves inventory or emits notifications. */
-    public static Status commit(ItemStack live, ItemStack expected, List<ItemStack> cards, Map<Integer, ModdingPolarity> overrides) {
-        Status current = read(live).status();
-        if (current != Status.OK) return current;
-        if (!bounded(expected) || !ItemStack.matches(live, expected)) return Status.STALE;
-        if (cards == null || cards.size() != 10 || overrides == null || overrides.size() > 10) return Status.INVALID_CONFIGURATION;
-        for (var entry : overrides.entrySet()) {
-            if (entry.getKey() == null || entry.getValue() == null || !entry.getValue().isSelectable()) return Status.INVALID_CONFIGURATION;
-        }
-        Map<Integer, CompoundTag> items = new HashMap<>();
-        for (int i = 0; i < 10; i++) {
-            ItemStack card = cards.get(i);
-            if (card == ItemStack.EMPTY) continue;
-            if (!bounded(card) || WarframeVariants.mod(card) == null) return Status.UNKNOWN_CARD;
-            items.put(i, card.save(new CompoundTag()));
-        }
-        CompoundTag staged = ModFormat.stage(live.getTag(), items, overrides);
-        if (staged == null) return Status.CORRUPT;
-        ItemStack proposed = live.copy();
-        proposed.setTag(staged);
-        Status status = read(proposed).status();
-        if (status != Status.OK) return status;
-        if (!ItemStack.matches(live, expected)) return Status.STALE;
-        live.setTag(staged);
-        return Status.OK;
+    static long auraBonus(long base, ModdingPolarity card, ModdingPolarity slot) {
+        if (base < 0 || base > ModdingCapacity.MAX_COST) throw new IllegalArgumentException("invalid aura base");
+        if (card.isNone() || slot.isNone()) return base;
+        return card == slot ? base * 2L : base * 4L / 5L;
     }
 }

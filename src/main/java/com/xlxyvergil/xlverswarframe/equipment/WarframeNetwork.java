@@ -5,7 +5,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.SimpleMenuProvider;
-import com.xlxyvergil.xlverswarframe.workbench.BenchMenu;
 import static com.xlxyvergil.xlvlib.workbench.menu.TeshinPages.transferCursor;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkHooks;
@@ -14,34 +13,13 @@ import net.minecraftforge.network.simple.SimpleChannel;
 import java.util.Optional;
 
 public final class WarframeNetwork {
-    private static final String VERSION = "4";
-    private record BenchAction(int menu, long session, int state, int slot, int op) {}
+    private static final String VERSION = "5"; // id 2 retired; native actions use Lib.
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(new ResourceLocation(Xlverswarframe.MODID, "main"), () -> VERSION, VERSION::equals, VERSION::equals);
     private WarframeNetwork() {}
     public record OpenRequest() {}
     private record BackRequest(int menuId) {}
 
-    public static void bench(BenchMenu menu, int slot, int op) {
-        CHANNEL.sendToServer(new BenchAction(menu.containerId, menu.session, menu.getStateId(), slot, op));
-    }
-
     public static void register() {
-        CHANNEL.registerMessage(2, BenchAction.class, (msg, buf) -> {
-            buf.writeVarInt(msg.menu());
-            buf.writeLong(msg.session());
-            buf.writeVarInt(msg.state());
-            buf.writeByte(msg.slot());
-            buf.writeByte(msg.op());
-        }, buf -> new BenchAction(buf.readVarInt(), buf.readLong(), buf.readVarInt(), buf.readByte(), buf.readByte()),
-                (msg, context) -> {
-            var ctx = context.get();
-            ctx.enqueueWork(() -> {
-                ServerPlayer player = ctx.getSender();
-                if (available(player) && player.containerMenu instanceof BenchMenu menu && menu.containerId == msg.menu())
-                    menu.request(player, msg.session(), msg.state(), msg.slot(), msg.op());
-            });
-            ctx.setPacketHandled(true);
-        }, Optional.of(NetworkDirection.PLAY_TO_SERVER));
         CHANNEL.registerMessage(0, OpenRequest.class, (msg, buf) -> {}, buf -> new OpenRequest(), (msg, context) -> {
             var ctx = context.get();
             ctx.enqueueWork(() -> open(ctx.getSender()));

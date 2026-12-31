@@ -20,6 +20,7 @@ dgui.token
 .tmp/
 
 # Internal verification and agent handoff artifacts
+docs/
 verification/
 C1_HANDOFF.md
 C2_HANDOFF.md

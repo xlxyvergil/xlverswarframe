@@ -3,6 +3,7 @@ package com.xlxyvergil.xlverswarframe.content;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantNbt;
+import com.xlxyvergil.xlverswarframe.workbench.CandidateRules;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
@@ -39,12 +40,12 @@ public final class WarframeVariants {
         var raw = FRAMES.rawJson(def.id());
         if (raw == null || !raw.has("xlverswarframe_initial_polarities") || !raw.get("xlverswarframe_initial_polarities").isJsonArray()) return java.util.List.of();
         var array = raw.getAsJsonArray("xlverswarframe_initial_polarities");
-        if (array.size() != 10) return java.util.List.of();
+        if (array.size() != CandidateRules.SLOT_COUNT) return java.util.List.of();
         var result = new java.util.ArrayList<com.xlxyvergil.xlvlib.modding.ModdingPolarity>();
         for (var element : array) {
             if (!element.isJsonPrimitive() || !element.getAsJsonPrimitive().isString()) return java.util.List.of();
             var polarity = com.xlxyvergil.xlvlib.modding.ModdingPolarity.byId(element.getAsString());
-            if (polarity == null) return java.util.List.of();
+            if (polarity == null || result.size() >= CandidateRules.ARCANE_START && !polarity.isNone()) return java.util.List.of();
             result.add(polarity);
         }
         return java.util.List.copyOf(result);

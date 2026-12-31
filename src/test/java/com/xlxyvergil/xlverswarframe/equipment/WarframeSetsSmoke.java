@@ -18,12 +18,12 @@ public final class WarframeSetsSmoke {
         try (var reader = new InputStreamReader(Objects.requireNonNull(WarframeSetsSmoke.class.getResourceAsStream(path)), StandardCharsets.UTF_8)) {
             var definition = SetDefinition.parse(reader);
             var items = List.of(new CandidateAdapter.Contribution(1, card, stats));
-            var snapshot = new CandidateAdapter.Snapshot(CandidateAdapter.Status.OK, List.of(), Map.of(), List.of(), items, 0, 30, 0);
+            var snapshot = new CandidateAdapter.Snapshot(CandidateAdapter.Status.OK, List.of(), Map.of(), List.of(), items, 0, 30, 0, false, List.of(), 0);
             var frame = WarframeSets.members(snapshot);
             check(frame.equals(Set.of(card)));
             try { frame.clear(); throw new AssertionError(); } catch (UnsupportedOperationException expected) { }
             for (var status : CandidateAdapter.Status.values()) if (status != CandidateAdapter.Status.OK)
-                check(WarframeSets.members(new CandidateAdapter.Snapshot(status, List.of(), Map.of(), List.of(), items, 0, 0, 0)).isEmpty());
+                check(WarframeSets.members(new CandidateAdapter.Snapshot(status, List.of(), Map.of(), List.of(), items, 0, 0, 0, false, List.of(), 0)).isEmpty());
             var weapon = Set.of(new ResourceLocation("xlcustom:gladiator_might"));
             var main = new ResourceLocation("xlvlib:main_hand");
             var off = new ResourceLocation("xlvlib:off_hand");

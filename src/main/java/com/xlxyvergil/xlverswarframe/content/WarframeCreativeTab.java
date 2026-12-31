@@ -30,6 +30,7 @@ public final class WarframeCreativeTab {
                         ItemStack stack = WarframeVariants.createMod(id);
                         if (!stack.isEmpty()) output.accept(stack);
                     });
+                    output.accept(WarframeItems.REACTOR.get());
                 }).build();
     }
 }

@@ -55,7 +55,7 @@ public final class CandidateRules {
                 if (card.kind() != Kind.ARCANE || card.cost() != 0 || card.auraCapacity() != 0) return Result.INVALID;
             } else {
                 if (card.auraCapacity() != 0 || card.kind() == Kind.AURA || card.kind() == Kind.ARCANE
-                        || (i == SPECIAL_SLOT && card.kind() != Kind.SPECIAL)) return Result.INVALID;
+                        || (i == SPECIAL_SLOT ? card.kind() != Kind.SPECIAL : card.kind() != Kind.NORMAL)) return Result.INVALID;
                 used += card.cost();
             }
         }

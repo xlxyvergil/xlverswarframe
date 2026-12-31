@@ -41,6 +41,10 @@ public final class WarframePage implements NativeHostAdapter {
         TeshinPages.registerNative(new NativePage(ID, "menu.xlverswarframe.bench", 64, specs, INSTANCE));
     }
 
+    @Override public net.minecraft.world.item.Item catalyzeMaterial() {
+        return WarframeItems.REACTOR.get();
+    }
+
     @Override public boolean accepts(ItemStack host) {
         return host != null && !host.isEmpty() && host.getCount() == 1 && host.getItem() == WarframeItems.WARFRAME.get();
     }

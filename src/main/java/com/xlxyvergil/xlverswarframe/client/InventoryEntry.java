@@ -1,12 +1,9 @@
 package com.xlxyvergil.xlverswarframe.client;
 
 import com.xlxyvergil.xlverswarframe.Xlverswarframe;
-import com.xlxyvergil.xlverswarframe.contract.ClientService;
-import com.xlxyvergil.xlverswarframe.equipment.WarframeNetwork;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
-import net.minecraft.network.chat.Component;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
 import net.minecraftforge.event.TickEvent;
@@ -14,13 +11,14 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(modid = Xlverswarframe.MODID, value = Dist.CLIENT)
-public final class InventoryEntry implements ClientService {
+public final class InventoryEntry {
     public static final InventoryEntry INSTANCE = new InventoryEntry();
     private static final EntryPosition position = new EntryPosition();
     private static boolean pressed;
     private InventoryEntry() {}
-    @Override public void requestOpen() { WarframeNetwork.requestOpen(); }
-    @Override public void cancelDrag() { pressed = false; position.cancel(); }
+
+    public static void togglePanel() { WarframePanel.toggle(); }
+    public void cancelDrag() { pressed = false; position.cancel(); }
 
     @SubscribeEvent public static void init(ScreenEvent.Init.Post event) {
         if (event.getScreen() instanceof InventoryScreen) {
@@ -36,7 +34,10 @@ public final class InventoryEntry implements ClientService {
         boolean open = false;
         while (WarframeClientBootstrap.OPEN.consumeClick()) open = true;
         if (open && mc.isWindowActive() && mc.screen == null && mc.getOverlay() == null
-                && mc.player != null && mc.player.containerMenu == mc.player.inventoryMenu) INSTANCE.requestOpen();
+                && mc.player != null && mc.player.containerMenu == mc.player.inventoryMenu) {
+            mc.setScreen(new InventoryScreen(mc.player));
+            WarframePanel.setOpen(true);
+        }
     }
     private static EntryPosition.Panel panel(Screen screen) {
         if (!(screen instanceof InventoryScreen inv) || (inv.width < 379 && inv.getRecipeBookComponent().isVisible())) return null;
@@ -69,7 +70,7 @@ public final class InventoryEntry implements ClientService {
         else if (position.dragging()) {
             var offset = position.release(panel, (int) event.getMouseX(), (int) event.getMouseY());
             if (!EntryConfig.save(offset)) position.load(EntryConfig.read());
-        } else if (hit(position.display(panel), event.getMouseX(), event.getMouseY())) INSTANCE.requestOpen();
+        } else if (hit(position.display(panel), event.getMouseX(), event.getMouseY())) togglePanel();
     }
     @SubscribeEvent public static void draw(ScreenEvent.Render.Post event) {
         var panel = panel(event.getScreen());
@@ -79,16 +80,16 @@ public final class InventoryEntry implements ClientService {
         var g = event.getGuiGraphics();
         int x = p.x(), y = p.y();
         boolean hover = hit(p, event.getMouseX(), event.getMouseY());
-        int accent = position.dragging() ? 0xffffcf61 : hover ? 0xffffffff : 0xff80e4dd;
-        g.fill(x, y, x + 16, y + 16, 0xff172d3c);
-        g.renderOutline(x, y, 16, 16, accent);
-        // Shoulder plates, neck and tapered cuirass.
-        g.fill(x + 2, y + 3, x + 6, y + 8, accent);
-        g.fill(x + 10, y + 3, x + 14, y + 8, accent);
-        g.fill(x + 4, y + 6, x + 12, y + 11, accent);
-        g.fill(x + 5, y + 11, x + 11, y + 13, accent);
-        g.fill(x + 7, y + 7, x + 9, y + 10, 0xff172d3c);
-        if (hover && !position.dragging()) g.renderTooltip(Minecraft.getInstance().font,
-                Component.translatable("gui.xlverswarframe.entry"), event.getMouseX(), event.getMouseY());
+        int accent = position.dragging() ? 0xffffcf61 : hover ? 0xffd4af37 : 0xffc9a24b;
+        // Smaller accessory-like icon centered inside the unchanged 16px hit area; no hover tooltip.
+        int bx = x + 2, by = y + 2;
+        g.fill(bx, by, bx + 12, by + 12, 0xfff8f2e2);
+        g.renderOutline(bx, by, 12, 12, accent);
+        int glyph = 0xff1e3a4c;
+        g.fill(bx + 2, by + 2, bx + 5, by + 5, glyph);
+        g.fill(bx + 7, by + 2, bx + 10, by + 5, glyph);
+        g.fill(bx + 3, by + 5, bx + 9, by + 8, glyph);
+        g.fill(bx + 4, by + 8, bx + 8, by + 10, glyph);
+        g.fill(bx + 5, by + 5, bx + 7, by + 7, 0xfff8f2e2);
     }
 }

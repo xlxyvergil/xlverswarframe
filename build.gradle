@@ -95,7 +95,6 @@ dependencies {
     // [mc:dependencies]
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly files(devLib)
-    testCompileOnly files(devLib)
     runtimeOnly files(devLib)
     runtimeOnly(fg.deobf('curse.maven:fused-critical-1859610:10702954')) { transitive = false }
     runtimeOnly(fg.deobf('com.github.mcmodderanchor:simplebedrockmodel:2.6.2-forge-mc1.20.1')) { transitive = false }
@@ -116,18 +115,6 @@ processResources {
     filteringCharset = 'UTF-8'
     inputs.properties replaceProperties
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) { expand replaceProperties }
-}
-
-// A standalone smoke entry avoids requiring a test framework for the skeleton.
-tasks.register('contractSmoke', JavaExec) {
-    dependsOn testClasses
-    javaLauncher = javaToolchains.launcherFor(java.toolchain)
-    classpath = sourceSets.test.runtimeClasspath
-    mainClass = 'com.xlxyvergil.xlverswarframe.ContractSmoke'
-}
-tasks.named('test') {
-    exclude '**/*Smoke*.class'
-    dependsOn 'contractSmoke'
 }
 
 jar {

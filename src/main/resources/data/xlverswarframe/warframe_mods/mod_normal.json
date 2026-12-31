@@ -7,5 +7,5 @@
   "slotGroups": ["xlvlib:normal"],
   "maxLevel": 5,
   "xlvlib_modding": {"polarity": "madurai", "capacityCost": 4, "capacityPerLevel": 1},
-  "xlvlib_attribute_modifiers": [{"id": "xlverswarframe:mod_normal/health", "key": "health", "attribute": "minecraft:generic.max_health", "operation": "add_value", "base": 1, "scaling": "fusion_rank"}]
+  "xlvlib_attribute_modifiers": [{"id": "xlverswarframe:mod_normal/health", "key": "health", "attribute": "minecraft:generic.max_health", "operation": "add_value", "base": 1, "scaling": "fusion_rank", "display": {"color": "gold", "scale": 1, "format": "%.1f"}}]
 }

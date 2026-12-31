@@ -53,7 +53,73 @@ public final class EquipmentRuntime implements EquipmentService {
     static boolean valid(ItemStack stack) { return stack.isEmpty() || CandidateAdapter.bounded(stack) && WarframeVariants.frame(stack) != null; }
 
     static void changed(Player player) {
-        if (player instanceof ServerPlayer serverPlayer) WarframeSets.INSTANCE.refresh(serverPlayer);
+        if (player instanceof ServerPlayer serverPlayer) {
+            WarframeSets.INSTANCE.refresh(serverPlayer);
+            pushView(serverPlayer);
+        }
+    }
+
+    static void pushView(ServerPlayer player) {
+        player.getCapability(Token.CAP).ifPresent(data -> {
+            var result = WarframeSets.result(player);
+            WarframeNetwork.sendSync(player, data.getItem(0).copy(), !data.writable(), result.count(), result.total());
+        });
+    }
+
+    /** Server main thread; the player's vanilla inventory menu must be open. */
+    static void transfer(ServerPlayer player, int action, int index) {
+        if (player == null || !player.isAlive() || player.isSpectator() || player.hasDisconnected()) return;
+        if (!(player.containerMenu instanceof net.minecraft.world.inventory.InventoryMenu menu)) return;
+        EquipmentData data = data(player);
+        if (!data.writable()) return;
+        ItemStack equipped = data.getItem(0);
+        if (!equipped.isEmpty() && !validEquip(equipped)) return;
+        switch (action) {
+            case 0 -> {
+                ItemStack carried = menu.getCarried();
+                if (carried.isEmpty()) {
+                    if (equipped.isEmpty()) return;
+                    menu.setCarried(equipped.copy());
+                    data.setItem(0, ItemStack.EMPTY);
+                } else {
+                    if (!validEquip(carried)) return;
+                    menu.setCarried(equipped.copy());
+                    data.setItem(0, carried.copy());
+                }
+                finish(player, menu);
+            }
+            case 1 -> {
+                if (equipped.isEmpty()) return;
+                int free = player.getInventory().getFreeSlot();
+                if (free < 0) return;
+                player.getInventory().setItem(free, equipped.copy());
+                data.setItem(0, ItemStack.EMPTY);
+                finish(player, menu);
+            }
+            case 2 -> {
+                if (index < 0 || index >= 36) return;
+                ItemStack source = player.getInventory().getItem(index);
+                if (!validEquip(source)) return;
+                player.getInventory().setItem(index, equipped.isEmpty() ? ItemStack.EMPTY : equipped.copy());
+                data.setItem(0, source.copy());
+                finish(player, menu);
+            }
+            default -> { }
+        }
+    }
+
+    private static boolean validEquip(ItemStack stack) {
+        return stack.getCount() == 1 && valid(stack);
+    }
+
+    private static void finish(ServerPlayer player, net.minecraft.world.inventory.InventoryMenu menu) {
+        player.getInventory().setChanged();
+        menu.broadcastChanges();
+        if (player.connection != null) {
+            player.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket(
+                    menu.containerId, menu.getStateId(), menu.getItems(), menu.getCarried()));
+        }
+        pushView(player);
     }
 
     static Set<ResourceLocation> equippedMembers(ServerPlayer player) {
@@ -139,14 +205,14 @@ public final class EquipmentRuntime implements EquipmentService {
     }
 
     @SubscribeEvent public static void reload(OnDatapackSyncEvent event) {
-        if (event.getPlayer() == null) event.getPlayers().forEach(EquipmentRuntime::refresh);
+        if (event.getPlayer() == null) event.getPlayers().forEach(player -> { refresh(player); pushView(player); });
     }
 
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) refresh(player);
+        if (event.getEntity() instanceof ServerPlayer player) { refresh(player); pushView(player); }
     }
 
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) refresh(player);
+        if (event.getEntity() instanceof ServerPlayer player) { refresh(player); pushView(player); }
     }
 }

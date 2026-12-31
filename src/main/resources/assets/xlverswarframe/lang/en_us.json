@@ -36,5 +36,14 @@
   "item.xlverswarframe.mod_aura": "Mod: Aura",
   "item.xlverswarframe.mod_special": "Mod: Special",
   "item.xlverswarframe.mod_arcane_vital": "Mod: Vitality",
-  "item.xlverswarframe.mod_arcane_ward": "Mod: Ward"
+  "item.xlverswarframe.mod_arcane_ward": "Mod: Ward",
+  "tooltip.xlverswarframe.restricted_warframe.line1": "§7Restricted:",
+  "tooltip.xlverswarframe.restricted_warframe.line2": "Warframe Module",
+  "tooltip.xlverswarframe.slot.aura": "Aura Slot",
+  "tooltip.xlverswarframe.slot.special": "Special Function Slot",
+  "tooltip.xlverswarframe.slot.arcane": "Arcane Slot",
+  "tooltip.xlverswarframe.invalid_data": "§cInvalid mod data",
+  "item.xlverswarframe.orokin_reactor": "Orokin Reactor",
+  "item.xlverswarframe.orokin_reactor.desc1": "Permanently doubles a Warframe's base mod capacity.",
+  "item.xlverswarframe.orokin_reactor.desc2": "Consumed once from the Warframe modding page."
 }

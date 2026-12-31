@@ -1,11 +1,9 @@
 package com.xlxyvergil.xlverswarframe.client;
 
 import com.xlxyvergil.xlverswarframe.Xlverswarframe;
-import com.xlxyvergil.xlverswarframe.equipment.WarframeMenu;
 import com.xlxyvergil.xlverswarframe.workbench.WarframePage;
 import com.xlxyvergil.xlvlib.client.workbench.NativePanels;
 import java.util.List;
-import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.api.distmarker.Dist;
@@ -24,7 +22,6 @@ public final class WarframeClientBootstrap {
         ModLoadingContext.get().registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class,
                 () -> new ConfigScreenHandler.ConfigScreenFactory(EntryConfig::new));
         event.enqueueWork(() -> {
-            MenuScreens.register(WarframeMenu.TYPE.get(), WarframeScreen::new);
             NativePanels.register(WarframePage.ID, List.of(NativePanels.grid(WarframePage.ID, 4,
                     List.of(8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7))));
             var predicate = new net.minecraft.resources.ResourceLocation(Xlverswarframe.MODID, "variant");

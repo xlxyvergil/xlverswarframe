@@ -23,10 +23,7 @@ public enum WarframeSets implements EffectsService {
 
     public static void register() {
         SetEffects.registerSource(SLOT, INSTANCE::equippedMembers);
-        SetEffects.registerOwner(DEMO, (player, result) -> {
-            replace(player.getAttribute(Attributes.ARMOR), result);
-            if (player.containerMenu instanceof WarframeMenu menu) menu.summary(result);
-        });
+        SetEffects.registerOwner(DEMO, (player, result) -> replace(player.getAttribute(Attributes.ARMOR), result));
     }
 
     static void replace(AttributeInstance armor, SetEffects.Result result) {

@@ -1,6 +1,7 @@
 package com.xlxyvergil.xlverswarframe.content;
 
 import com.xlxyvergil.xlverswarframe.Xlverswarframe;
+import com.xlxyvergil.xlvlib.client.CreativeTabWeaponMods;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -20,14 +21,10 @@ public final class WarframeCreativeTab {
         return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.main"))
                 .icon(() -> new ItemStack(WarframeItems.WARFRAME.get()))
                 .displayItems((parameters, output) -> {
-                    WarframeVariants.FRAMES.variants().keySet().forEach(id -> {
-                        ItemStack stack = WarframeVariants.createFrame(id);
-                        if (!stack.isEmpty()) output.accept(stack);
-                    });
-                    WarframeVariants.MODS.variants().keySet().forEach(id -> {
-                        ItemStack stack = WarframeVariants.createMod(id);
-                        if (!stack.isEmpty()) output.accept(stack);
-                    });
+                    CreativeTabWeaponMods.sortedVariants(WarframeVariants.FRAMES, null, WarframeVariants::createFrame)
+                            .forEach(entry -> output.accept(entry.stack()));
+                    CreativeTabWeaponMods.sortedVariants(WarframeVariants.MODS, null, WarframeVariants::createMod)
+                            .forEach(entry -> output.accept(entry.stack()));
                     output.accept(WarframeItems.REACTOR.get());
                 }).build();
     }

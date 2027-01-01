@@ -11,7 +11,7 @@ import net.minecraft.world.item.ItemStack;
  * <p>1.21.1：{@code Item} 不再有可覆写的 {@code getRarity(ItemStack)}；变体稀有度在造栈时写入
  * {@code minecraft:rarity} 数据组件（{@link WarframeVariants}）。</p>
  */
-public class VariantItem extends Item {
+public class VariantItem extends Item implements com.xlxyvergil.xlvlib.modding.LibTooltipItem {
     private final boolean frame;
 
     public VariantItem(boolean frame) {

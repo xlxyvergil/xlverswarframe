@@ -30,9 +30,11 @@ public final class InventoryEntry {
     }
 
     private static boolean isButtonScreen(Screen screen) {
-        return screen instanceof InventoryScreen
-                || screen instanceof CreativeModeInventoryScreen
-                || screen instanceof WarframeScreen;
+        // Only the vanilla inventory/creative screens (not modded subclasses or other
+        // container screens) and our own Warframe screen may show the button.
+        return screen != null && (screen.getClass() == InventoryScreen.class
+                || screen.getClass() == CreativeModeInventoryScreen.class
+                || screen instanceof WarframeScreen);
     }
 
     @SubscribeEvent
@@ -69,6 +71,9 @@ public final class InventoryEntry {
     }
 
     private static EntryPosition.Panel panel(Screen screen) {
+        if (!isButtonScreen(screen)) {
+            return null;
+        }
         if (screen instanceof InventoryScreen inv && inv.width < 379 && inv.getRecipeBookComponent().isVisible()) {
             return null;
         }

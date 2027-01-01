@@ -24,6 +24,8 @@ public final class WarframeClientBootstrap {
         event.enqueueWork(() -> {
             NativePanels.register(WarframePage.ID, List.of(NativePanels.grid(WarframePage.ID, 4,
                     List.of(8, 9, 10, 11, 0, 1, 2, 3, 4, 5, 6, 7))));
+            net.minecraft.client.gui.screens.MenuScreens.register(
+                    com.xlxyvergil.xlverswarframe.content.WarframeMenus.WARFRAME.get(), WarframeScreen::new);
             var predicate = new net.minecraft.resources.ResourceLocation(Xlverswarframe.MODID, "variant");
             net.minecraft.client.renderer.item.ItemProperties.register(
                     com.xlxyvergil.xlverswarframe.content.WarframeItems.WARFRAME.get(), predicate,

@@ -2,21 +2,25 @@ package com.xlxyvergil.xlverswarframe.equipment;
 
 import net.minecraft.world.item.ItemStack;
 
+import java.util.List;
+
 /** Latest server-authoritative warframe equipment view for the client inventory side panel. */
 public final class EquipmentClientView {
+    /** One active set effect shown in the side panel: display key and current piece count / total. */
+    public record SetRow(String translationKey, int pieces, int total) {
+    }
+
     private static volatile ItemStack stack = ItemStack.EMPTY;
     private static volatile boolean locked;
-    private static volatile int pieces;
-    private static volatile int total;
+    private static volatile List<SetRow> sets = List.of();
 
     private EquipmentClientView() {
     }
 
-    static void accept(ItemStack synced, boolean lockedValue, int pieceCount, int totalCount) {
+    static void accept(ItemStack synced, boolean lockedValue, List<SetRow> rows) {
         stack = synced == null ? ItemStack.EMPTY : synced.copy();
         locked = lockedValue;
-        pieces = Math.max(0, pieceCount);
-        total = Math.max(0, totalCount);
+        sets = rows == null ? List.of() : List.copyOf(rows);
     }
 
     public static ItemStack stack() {
@@ -28,11 +32,8 @@ public final class EquipmentClientView {
         return locked;
     }
 
-    public static int pieces() {
-        return pieces;
-    }
-
-    public static int total() {
-        return total;
+    /** Active set effects (piece count > 0) of every set that uses the warframe slot. */
+    public static List<SetRow> sets() {
+        return sets;
     }
 }

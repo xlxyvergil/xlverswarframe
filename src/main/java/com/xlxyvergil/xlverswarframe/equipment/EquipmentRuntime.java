@@ -52,6 +52,7 @@ public final class EquipmentRuntime implements EquipmentService {
     static EquipmentData data(Player player) { return player.getCapability(Token.CAP).orElseThrow(() -> new IllegalStateException("Missing equipment capability")); }
     @Override public ItemStack snapshot(ServerPlayer player) { return data(player).getItem(0).copy(); }
     static boolean valid(ItemStack stack) { return stack.isEmpty() || CandidateAdapter.bounded(stack) && WarframeVariants.frame(stack) != null; }
+    static boolean writable(ServerPlayer player) { return data(player).writable(); }
 
     static void changed(Player player) {
         if (player instanceof ServerPlayer serverPlayer) {
@@ -62,65 +63,37 @@ public final class EquipmentRuntime implements EquipmentService {
 
     static void pushView(ServerPlayer player) {
         player.getCapability(Token.CAP).ifPresent(data -> {
-            var result = WarframeSets.result(player);
-            WarframeNetwork.sendSync(player, data.getItem(0).copy(), !data.writable(), result.count(), result.total());
+            WarframeNetwork.sendSync(player, data.getItem(0).copy(), !data.writable(),
+                    WarframeSets.activeSets(player));
         });
     }
 
-    /** Server main thread; the player's vanilla inventory menu must be open. */
-    static void transfer(ServerPlayer player, int action, int index) {
+    /** Server main thread; opens the Curios-style inventory menu with the real Warframe slot. */
+    static void openMenu(ServerPlayer player) {
         if (player == null || !player.isAlive() || player.isSpectator() || player.hasDisconnected()) return;
-        if (!(player.containerMenu instanceof net.minecraft.world.inventory.InventoryMenu menu)) return;
-        EquipmentData data = data(player);
-        if (!data.writable()) return;
-        ItemStack equipped = data.getItem(0);
-        if (!equipped.isEmpty() && !validEquip(equipped)) return;
-        switch (action) {
-            case 0 -> {
-                ItemStack carried = menu.getCarried();
-                if (carried.isEmpty()) {
-                    if (equipped.isEmpty()) return;
-                    menu.setCarried(equipped.copy());
-                    data.setItem(0, ItemStack.EMPTY);
-                } else {
-                    if (!validEquip(carried)) return;
-                    menu.setCarried(equipped.copy());
-                    data.setItem(0, carried.copy());
-                }
-                finish(player, menu);
-            }
-            case 1 -> {
-                if (equipped.isEmpty()) return;
-                int free = player.getInventory().getFreeSlot();
-                if (free < 0) return;
-                player.getInventory().setItem(free, equipped.copy());
-                data.setItem(0, ItemStack.EMPTY);
-                finish(player, menu);
-            }
-            case 2 -> {
-                if (index < 0 || index >= 36) return;
-                ItemStack source = player.getInventory().getItem(index);
-                if (!validEquip(source)) return;
-                player.getInventory().setItem(index, equipped.isEmpty() ? ItemStack.EMPTY : equipped.copy());
-                data.setItem(0, source.copy());
-                finish(player, menu);
-            }
-            default -> { }
+        if (!(player.containerMenu instanceof net.minecraft.world.inventory.InventoryMenu)) return;
+        ItemStack carried = player.containerMenu.getCarried();
+        player.containerMenu.setCarried(ItemStack.EMPTY);
+        net.minecraftforge.network.NetworkHooks.openScreen(player, new net.minecraft.world.SimpleMenuProvider(
+                (id, inventory, p) -> new WarframeMenu(id, inventory),
+                net.minecraft.network.chat.Component.translatable("container.crafting")));
+        if (player.containerMenu instanceof WarframeMenu) {
+            if (!carried.isEmpty()) player.containerMenu.setCarried(carried);
+            player.containerMenu.sendAllDataToRemote();
+            pushView(player);
+        } else if (!carried.isEmpty()) {
+            player.containerMenu.setCarried(carried);
         }
     }
 
-    private static boolean validEquip(ItemStack stack) {
-        return stack.getCount() == 1 && valid(stack);
-    }
-
-    private static void finish(ServerPlayer player, net.minecraft.world.inventory.InventoryMenu menu) {
-        player.getInventory().setChanged();
-        menu.broadcastChanges();
-        if (player.connection != null) {
-            player.connection.send(new net.minecraft.network.protocol.game.ClientboundContainerSetContentPacket(
-                    menu.containerId, menu.getStateId(), menu.getItems(), menu.getCarried()));
-        }
-        pushView(player);
+    /** Server main thread; returns to the vanilla inventory menu without sending a close packet. */
+    static void closeMenu(ServerPlayer player) {
+        if (player == null || !(player.containerMenu instanceof WarframeMenu menu)) return;
+        ItemStack carried = menu.getCarried();
+        menu.setCarried(ItemStack.EMPTY);
+        player.doCloseContainer();
+        if (!carried.isEmpty()) player.containerMenu.setCarried(carried);
+        player.containerMenu.sendAllDataToRemote();
     }
 
     static Set<ResourceLocation> equippedMembers(ServerPlayer player) {
@@ -226,7 +199,10 @@ public final class EquipmentRuntime implements EquipmentService {
         if (!(event.getEntity() instanceof ServerPlayer player)) return;
         if (event.getSlot() != net.minecraft.world.entity.EquipmentSlot.MAINHAND
                 && event.getSlot() != net.minecraft.world.entity.EquipmentSlot.OFFHAND) return;
-        if (!Objects.equals(weaponMods(event.getFrom()), weaponMods(event.getTo()))) WarframeSets.INSTANCE.refresh(player);
+        // The demo set and the warframe panel both read the hand weapon's cards; refresh and push
+        // the panel view whenever the hand equipment changes (even if the item has no mods).
+        WarframeSets.INSTANCE.refresh(player);
+        pushView(player);
     }
 
     private static Object weaponMods(ItemStack stack) {

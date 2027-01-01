@@ -16,6 +16,7 @@ public class Xlverswarframe {
         com.xlxyvergil.xlvlib.modding.ModdingMetadataResolver.requireMetadataFor(MODID);
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
         WarframeItems.ITEMS.register(bus);
+        com.xlxyvergil.xlverswarframe.content.WarframeMenus.MENUS.register(bus);
         com.xlxyvergil.xlverswarframe.content.WarframeVariants.FRAMES.directory();
         com.xlxyvergil.xlverswarframe.workbench.WarframePage.register();
         com.xlxyvergil.xlverswarframe.equipment.WarframeSets.register();

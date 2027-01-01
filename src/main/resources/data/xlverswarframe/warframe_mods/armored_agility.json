@@ -1,0 +1,45 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.armored_agility",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/armored_agility",
+  "item": "xlverswarframe:armored_agility",
+  "modelPredicateValue": 11,
+  "slotGroups": [
+    "xlvlib:normal"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:armored_agility/sprint_speed",
+      "key": "sprint_speed",
+      "attribute": "minecraft:generic.movement_speed",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.025,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.1f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:armored_agility/armor",
+      "key": "armor",
+      "attribute": "minecraft:generic.armor",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.06667,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.1f%%"
+      }
+    }
+  ]
+}

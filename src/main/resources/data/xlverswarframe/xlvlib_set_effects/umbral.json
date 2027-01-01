@@ -1,0 +1,7 @@
+{
+  "translationKey": "gui.xlverswarframe.set.umbral",
+  "members": [
+    {"card": "xlverswarframe:umbral_vitality", "mod": "xlverswarframe", "slots": ["xlverswarframe:equipped"]},
+    {"card": "xlverswarframe:umbral_fiber", "mod": "xlverswarframe", "slots": ["xlverswarframe:equipped"]}
+  ]
+}

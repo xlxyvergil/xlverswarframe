@@ -90,7 +90,8 @@ public final class InventoryEntry {
             return null;
         }
         int size = screen instanceof CreativeModeInventoryScreen ? 10 : EntryPosition.SIZE;
-        return new EntryPosition.Panel(container.getGuiLeft(), container.getGuiTop(), container.width, container.height, size);
+        return new EntryPosition.Panel(container.getGuiLeft(), container.getGuiTop(), container.width, container.height,
+                size, screen instanceof CreativeModeInventoryScreen);
     }
 
     private static boolean hit(EntryPosition.Point p, double x, double y, int size) {
@@ -106,7 +107,7 @@ public final class InventoryEntry {
         }
         event.setCanceled(true);
         pressed = true;
-        if (Screen.hasAltDown()) {
+        if (!panel.fixed() && Screen.hasAltDown()) {
             position.begin(panel, (int) event.getMouseX(), (int) event.getMouseY());
         }
     }

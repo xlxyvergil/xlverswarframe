@@ -72,6 +72,11 @@ public final class InventoryEntry {
         if (screen instanceof InventoryScreen inv && inv.width < 379 && inv.getRecipeBookComponent().isVisible()) {
             return null;
         }
+        // Curios hides its button on creative item tabs: CuriosButton.render only shows while
+        // CreativeModeInventoryScreen.isInventoryOpen() (the survival inventory tab) is true.
+        if (screen instanceof CreativeModeInventoryScreen creative && !creative.isInventoryOpen()) {
+            return null;
+        }
         if (!(screen instanceof AbstractContainerScreen<?> container)) {
             return null;
         }

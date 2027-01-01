@@ -2,15 +2,15 @@ package com.xlxyvergil.xlverswarframe.client;
 
 /** GUI units only. The inventory title starts at x=97, the portrait ends at x=75. */
 final class EntryPosition {
-    static final int SIZE = 16;
+    static final int SIZE = 14;
     static final Point DEFAULT = new Point(0, 0);
     record Point(int x, int y) {}
-    record Panel(int left, int top, int width, int height) {
+    record Panel(int left, int top, int width, int height, int size) {
         Point display(Point offset) {
             return new Point(clamp(left + 78 + offset.x, width), clamp(top + 2 + offset.y, height));
         }
         Point relative(Point point) { return new Point(point.x - left - 78, point.y - top - 2); }
-        private static int clamp(int value, int limit) { return Math.max(0, Math.min(limit - SIZE, value)); }
+        private int clamp(int value, int limit) { return Math.max(0, Math.min(limit - size, value)); }
     }
 
     static int parse(String value) {

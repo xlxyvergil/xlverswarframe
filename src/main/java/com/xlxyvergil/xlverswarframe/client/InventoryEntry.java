@@ -8,6 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ScreenEvent;
@@ -23,6 +24,10 @@ import net.minecraftforge.fml.common.Mod;
  */
 @Mod.EventBusSubscriber(modid = Xlverswarframe.MODID, value = Dist.CLIENT)
 public final class InventoryEntry {
+    private static final ResourceLocation BUTTON_14 =
+            new ResourceLocation(Xlverswarframe.MODID, "textures/gui/entry_button_14.png");
+    private static final ResourceLocation BUTTON_10 =
+            new ResourceLocation(Xlverswarframe.MODID, "textures/gui/entry_button_10.png");
     private static final EntryPosition position = new EntryPosition();
     private static boolean pressed;
 
@@ -84,18 +89,19 @@ public final class InventoryEntry {
         if (!(screen instanceof AbstractContainerScreen<?> container)) {
             return null;
         }
-        return new EntryPosition.Panel(container.getGuiLeft(), container.getGuiTop(), container.width, container.height);
+        int size = screen instanceof CreativeModeInventoryScreen ? 10 : EntryPosition.SIZE;
+        return new EntryPosition.Panel(container.getGuiLeft(), container.getGuiTop(), container.width, container.height, size);
     }
 
-    private static boolean hit(EntryPosition.Point p, double x, double y) {
-        return x >= p.x() && x < p.x() + EntryPosition.SIZE && y >= p.y() && y < p.y() + EntryPosition.SIZE;
+    private static boolean hit(EntryPosition.Point p, double x, double y, int size) {
+        return x >= p.x() && x < p.x() + size && y >= p.y() && y < p.y() + size;
     }
 
     @SubscribeEvent
     public static void press(ScreenEvent.MouseButtonPressed.Pre event) {
         var panel = panel(event.getScreen());
         if (panel == null || event.getButton() != 0 || !Minecraft.getInstance().isWindowActive()
-                || !hit(position.display(panel), event.getMouseX(), event.getMouseY())) {
+                || !hit(position.display(panel), event.getMouseX(), event.getMouseY(), panel.size())) {
             return;
         }
         event.setCanceled(true);
@@ -134,7 +140,7 @@ public final class InventoryEntry {
             if (!EntryConfig.save(offset)) {
                 position.load(EntryConfig.read());
             }
-        } else if (hit(position.display(panel), event.getMouseX(), event.getMouseY())) {
+        } else if (hit(position.display(panel), event.getMouseX(), event.getMouseY(), panel.size())) {
             toggle(event.getScreen());
         }
     }
@@ -177,18 +183,12 @@ public final class InventoryEntry {
         var g = event.getGuiGraphics();
         int x = p.x();
         int y = p.y();
-        boolean hover = hit(p, event.getMouseX(), event.getMouseY());
-        int accent = position.dragging() ? 0xffffcf61 : hover ? 0xffd4af37 : 0xffc9a24b;
-        // Smaller accessory-like icon centered inside the unchanged 16px hit area; no hover tooltip.
-        int bx = x + 2;
-        int by = y + 2;
-        g.fill(bx, by, bx + 12, by + 12, 0xfff8f2e2);
-        g.renderOutline(bx, by, 12, 12, accent);
-        int glyph = 0xff1e3a4c;
-        g.fill(bx + 2, by + 2, bx + 5, by + 5, glyph);
-        g.fill(bx + 7, by + 2, bx + 10, by + 5, glyph);
-        g.fill(bx + 3, by + 5, bx + 9, by + 8, glyph);
-        g.fill(bx + 4, by + 8, bx + 8, by + 10, glyph);
-        g.fill(bx + 5, by + 5, bx + 7, by + 7, 0xfff8f2e2);
+        boolean hover = hit(p, event.getMouseX(), event.getMouseY(), panel.size());
+        boolean dragging = position.dragging();
+        int size = panel.size();
+        ResourceLocation texture = size == 10 ? BUTTON_10 : BUTTON_14;
+        // Each texture stacks the normal frame above the hovered frame (14x28 / 10x20).
+        float vOffset = hover && !dragging ? (float) size : 0.0F;
+        g.blit(texture, x, y, 0.0F, vOffset, size, size, size, size * 2);
     }
 }

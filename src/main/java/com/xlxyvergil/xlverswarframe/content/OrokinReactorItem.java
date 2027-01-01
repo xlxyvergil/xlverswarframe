@@ -11,7 +11,7 @@ import javax.annotation.Nullable;
 import java.util.List;
 
 /** 奥罗金反应堆：战甲专用的容量翻倍材料（替代武器用的奥罗金催化剂）。 */
-public final class OrokinReactorItem extends Item {
+public final class OrokinReactorItem extends Item implements com.xlxyvergil.xlvlib.modding.LibTooltipItem {
     public OrokinReactorItem(Item.Properties properties) {
         super(properties);
     }

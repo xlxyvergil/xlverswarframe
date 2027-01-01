@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 
 /** Shared presentation for the two data-backed hosts. */
-public class VariantItem extends Item {
+public class VariantItem extends Item implements com.xlxyvergil.xlvlib.modding.LibTooltipItem {
     private final boolean frame;
     public VariantItem(boolean frame) { super(new Item.Properties().stacksTo(1)); this.frame = frame; }
     private ItemVariantDefinition definition(ItemStack stack) {

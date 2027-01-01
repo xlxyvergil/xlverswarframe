@@ -20,9 +20,10 @@ public final class WarframeItems {
     public static final RegistryObject<Item> GLADIATOR_AEGIS = ITEMS.register("gladiator_aegis", WarframeModItem::new);
     public static final RegistryObject<Item> CARNIS_CARAPACE = ITEMS.register("carnis_carapace", WarframeModItem::new);
     public static final RegistryObject<Item> ARMORED_AGILITY = ITEMS.register("armored_agility", WarframeModItem::new);
+    public static final RegistryObject<Item> CORROSIVE_PROJECTION = ITEMS.register("corrosive_projection", WarframeModItem::new);
 
     public static final List<RegistryObject<Item>> MOD_ITEMS = List.of(
-            VITALITY, STEEL_FIBER, RUSH, GLADIATOR_AEGIS, CARNIS_CARAPACE, ARMORED_AGILITY);
+            VITALITY, STEEL_FIBER, RUSH, GLADIATOR_AEGIS, CARNIS_CARAPACE, ARMORED_AGILITY, CORROSIVE_PROJECTION);
 
     /** 战甲专用的容量翻倍材料，由本模组自行注册，战利品箱获取。 */
     public static final RegistryObject<Item> REACTOR = ITEMS.register("orokin_reactor",

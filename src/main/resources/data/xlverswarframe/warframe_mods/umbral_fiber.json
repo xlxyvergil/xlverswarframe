@@ -20,20 +20,8 @@
       "key": "armor",
       "attribute": "minecraft:generic.armor",
       "operation": "add_multiplied_base",
-      "scaling": "per_rank",
-      "per_rank": [
-        0.09,
-        0.18,
-        0.27,
-        0.36,
-        0.45,
-        0.55,
-        0.64,
-        0.73,
-        0.82,
-        0.91,
-        1.0
-      ],
+      "scaling": "fusion_rank",
+      "base": 0.09091,
       "display": {
         "color": "gold",
         "scale": 100,

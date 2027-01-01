@@ -20,15 +20,8 @@
       "key": "sprint_speed",
       "attribute": "minecraft:generic.movement_speed",
       "operation": "add_multiplied_base",
-      "scaling": "per_rank",
-      "per_rank": [
-        0.05,
-        0.1,
-        0.15,
-        0.2,
-        0.25,
-        0.3
-      ],
+      "scaling": "fusion_rank",
+      "base": 0.05,
       "display": {
         "color": "gold",
         "scale": 100,

@@ -20,8 +20,8 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Curios-style warframe inventory screen: the vanilla inventory (rendered from the same
- * {@link InventoryMenu} layout) plus a side panel on the left holding the real Warframe slot.
+ * Warframe inventory screen: the vanilla inventory (rendered from the same {@link InventoryMenu}
+ * layout) plus a side panel on the left holding the real Warframe slot.
  * All slot interactions are ordinary vanilla slot clicks, so pickup / place / swap / shift /
  * number keys / drop behave exactly like any other container slot.
  */

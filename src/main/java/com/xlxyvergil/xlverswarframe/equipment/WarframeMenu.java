@@ -11,7 +11,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Curios-style player inventory menu. Everything from {@link InventoryMenu} (crafting, armor,
+ * Player inventory menu. Everything from {@link InventoryMenu} (crafting, armor,
  * offhand, main inventory, hotbar) is kept untouched; the equipped Warframe is one extra real
  * slot backed by the player's equipment capability, so pickup / place / swap / shift / number
  * keys / drop all go through the vanilla slot click path.
@@ -32,8 +32,11 @@ public final class WarframeMenu extends InventoryMenu {
     public WarframeMenu(int containerId, Inventory inventory) {
         super(inventory, true, inventory.player);
         // InventoryMenu's constructor passes a null menu type; Forge's openScreen calls getType().
-        // Curios does the same: its access transformer widens AbstractContainerMenu.menuType.
+        // The access transformer widens AbstractContainerMenu.menuType so it can be set here.
         this.menuType = WarframeMenus.WARFRAME.get();
+        // InventoryMenu's super(null, 0) also hard-codes containerId 0; restore the real window id
+        // so container content packets and slot clicks match the client menu.
+        this.containerId = containerId;
         this.addSlot(new EquipmentSlot(equipmentContainer(inventory.player), inventory.player));
     }
 

@@ -34,7 +34,7 @@ def srgToOfficial = tasks.named('createSrgToMcp')
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
     copyIdeResources = true
-    // Curios-style menu: InventoryMenu leaves the menu type null, so widen and assign it in WarframeMenu.
+    // InventoryMenu leaves the menu type and container id at null/0; widen both for WarframeMenu.
     accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
     runs {
         configureEach {

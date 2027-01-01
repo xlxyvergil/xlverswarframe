@@ -1,0 +1,17 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.corrosive_projection",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/corrosive_projection",
+  "item": "xlverswarframe:corrosive_projection",
+  "modelPredicateValue": 14,
+  "slotGroups": [
+    "xlverswarframe:aura"
+  ],
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  }
+}

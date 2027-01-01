@@ -20,6 +20,7 @@ public class Xlverswarframe {
         com.xlxyvergil.xlverswarframe.content.WarframeVariants.FRAMES.directory();
         com.xlxyvergil.xlverswarframe.workbench.WarframePage.register();
         com.xlxyvergil.xlverswarframe.equipment.WarframeSets.register();
+        com.xlxyvergil.xlverswarframe.config.WarframeConfig.register(FMLJavaModLoadingContext.get());
         bus.addListener(EquipmentRuntime::register);
         WarframeNetwork.register();
         // [mc:init]

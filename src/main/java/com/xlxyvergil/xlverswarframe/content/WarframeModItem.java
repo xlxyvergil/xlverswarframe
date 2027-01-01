@@ -1,6 +1,7 @@
 package com.xlxyvergil.xlverswarframe.content;
 
 import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
+import com.xlxyvergil.xlverswarframe.equipment.CorrosiveProjectionAura;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.modding.ModCardItem;
 import com.xlxyvergil.xlvlib.util.AttributeHelper;
@@ -16,6 +17,7 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /** 战甲改装件：接入 Lib 通用改装件等级、内融核心出售/升级与标准 tooltip 行。 */
 public final class WarframeModItem extends VariantItem implements ModCardItem {
@@ -73,6 +75,12 @@ public final class WarframeModItem extends VariantItem implements ModCardItem {
             }
         } else if (!result.isAbsent()) {
             lines.add(Component.translatable("tooltip.xlverswarframe.invalid_data").withStyle(ChatFormatting.RED));
+        }
+        if (definition.id().equals(CorrosiveProjectionAura.CARD_ID)) {
+            String percent = String.format(Locale.ROOT, "%.0f",
+                    CorrosiveProjectionAura.reductionForLevel(fusion.level()) * 100.0D);
+            lines.add(Component.translatable("tooltip.xlverswarframe.corrosive_projection", percent)
+                    .withStyle(ChatFormatting.GOLD));
         }
         if (!lines.isEmpty()) {
             tooltip.add(Component.literal(""));

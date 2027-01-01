@@ -11,22 +11,23 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 - Java 17
 - XLVLib **0.5.7** 及以上（必需，独立仓库：[xlxyvergil/tcclib](https://github.com/xlxyvergil/tcclib)）
 
-安装时客户端和服务端均需同时安装本模组与 XLVLib 生产包。XLVLib 生产包已包含必要的 Fused Critical 和 SimpleBedrockModel。本模组不要求 Curios、L2Tabs、XLCustom 或 TaCZ。
+安装时客户端和服务端均需同时安装本模组与 XLVLib 生产包。XLVLib 生产包已包含必要的 Fused Critical 和 SimpleBedrockModel。本模组不依赖额外的界面或标签模组。
 
 ## 已实现
 
 - 独立玩家战甲装备槽；槽中战甲及内部卡牌在死亡后永久保留，与 `keepInventory` 无关。
-- 战甲装备采用 Curios 式界面：生存背包、创造背包的生存物品栏标签页（切到物品标签页时按钮隐藏，与 Curios 的 `CreativeModeInventoryScreen.isInventoryOpen()` 判断一致）标题左侧的小图标都可点击；点击后打开独立的战甲装备容器界面（`WarframeMenu` 继承原版 `InventoryMenu`，通过 `META-INF/accesstransformer.cfg` 放宽 `AbstractContainerMenu.menuType` 并在构造器中设为注册的菜单类型，与 Curios 的实现方式一致；左侧面板 + 真实战甲槽位，原版合成/护甲/副手/背包/快捷栏槽位全部保留），再点图标回到原版背包界面。战甲槽是真实容器槽位，拾取/放置/交换/Shift 快速转移/数字键/丢弃全部走原版 Slot 逻辑；面板与泰辛工作台同为暖金/象牙白配色。
+- 战甲装备采用独立容器界面：生存背包、创造背包的生存物品栏标签页（切到物品标签页时按钮隐藏）标题左侧的小图标都可点击；点击后打开独立的战甲装备容器界面（`WarframeMenu` 继承原版 `InventoryMenu`，通过 `META-INF/accesstransformer.cfg` 放宽 `AbstractContainerMenu.menuType` 与 `containerId` 并在构造器中补回注册的菜单类型和真实容器 ID；左侧面板 + 真实战甲槽位，原版合成/护甲/副手/背包/快捷栏槽位全部保留），再点图标回到原版背包界面。战甲槽是真实容器槽位，拾取/放置/交换/Shift 快速转移/数字键/丢弃全部走原版 Slot 逻辑；面板与泰辛工作台同为暖金/象牙白配色。
 - 一个 `warframe` 宿主承载全部战甲变体；战甲卡牌按“卡牌族”各自注册物品 ID（例如 `xlverswarframe:vitality` 承载 `vitality` / `umbral_vitality` 两个变体，`xlverswarframe:steel_fiber` 承载 `steel_fiber` / `umbral_fiber`，其余单卡各自一个物品）；不保留旧共享物品 `warframe_mod` / `test_warframe` 的存档兼容。
 - 泰辛工作台原生“战甲改装”标签页：与购买、出售、强化、武器改装共用同一屏幕和标签条，不打开独立页面，也没有返回按钮。
 - 12 个槽位（逻辑索引：普通 0..7、光环 8、特殊 9、赋能 10..11）：
   - 第一行：光环、特殊功能、赋能 1、赋能 2；
-  - 第二、三行：普通 1..8（普通槽只收普通改装件，特殊功能槽只收特殊功能改装件，与 XLCC 槽组规则一致）。
+  - 第二、三行：普通 1..8（普通槽只收普通改装件，特殊功能槽只收特殊功能改装件）。
 - 顶部中央为战甲宿主槽；左侧“属性加成”列实时汇总战甲基础属性与已装卡牌加成（与武器改装页同一布局与风格）。
 - 复用 Lib 福马极化（普通/光环/特殊槽，点击极性图标弹出同一极性选择器，消耗 1 Forma）；战甲容量翻倍使用本模组自行注册的 `xlverswarframe:orokin_reactor`（奥罗金反应堆，基础容量 ×2，仅一次，光环额外容量不翻倍），获取方式与催化剂相同：下界要塞、堡垒遗迹四类与末地城宝箱独立 5% 几率各掉 1 个（池名 `xlverswarframe_orokin_reactor`）；武器改装仍使用 `xlvlib:orokin_catalyst`。
 - 光环容量规则：空槽 0；卡或槽任一为 none 时增加基础点数；双方极性相同 2×；不同 `floor(基础×4/5)`。
-- 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌物品 ID 去重（不同等级也不行）；规则已实现，当前数据包暂无光环卡与赋能卡，后续通过数据包新增。
-- 改装件接入 Lib 等级与内融核心系统：tooltip 与 XLCC 改装件一致（等级、极性、基础容量消耗、稀有度、槽位、限定：战甲模块、属性加成行、可换取 N 内融核心）；可在泰辛“出售”页换取内融核心，在“强化”页消耗内融核心升级。
+- 已实现光环卡 `xlverswarframe:corrosive_projection`（腐蚀投射）：Naramon、Uncommon、等级 0–5、基础容量消耗 2 + 每级 1（满级 7），每级使敌人护甲降低 3%，满级 18%；容量按上述光环规则增容（例如 Ash 默认 Madurai 光环槽失配时满级 +5，用福马改为 Naramon 后 +14），奥罗金反应堆只翻倍基础容量。光环效果是事件功能卡：在非玩家实体加入/加载世界时，由事件代码读取周围 64 格内玩家当前战甲光环槽的卡牌等级，按每人 `3% × (等级 + 1)` 线性累加，封顶 72%，给该实体的原版 `ARMOR` 属性添加 `MULTIPLY_TOTAL` 修饰符（满额时护甲乘数为 0.28）；之后不因玩家走位、换卡或增减附近玩家而刷新（仅重新加载实体时重新计算）。不增加玩家自定义属性，也不在玩家身上缓存/应用任何减甲效果；卡牌 tooltip 自行显示“敌人护甲 -N%”。白名单位于 `config/xlverswarframe-common.toml` 的 `corrosive_projection.whitelist`（实体类型 ID 列表，默认 `touhou_little_maid:maid`），白名单内实体不生效。
+- 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌物品 ID 去重（不同等级也不行）；规则已实现，当前数据包暂无赋能卡，后续通过数据包新增。
+- 改装件接入 Lib 等级与内融核心系统：tooltip 包含等级、极性、基础容量消耗、稀有度、槽位、限定：战甲模块、属性加成行、可换取 N 内融核心；可在泰辛“出售”页换取内融核心，在“强化”页消耗内融核心升级。
 - 开发期只接受当前 12 槽 v2 装配格式；旧版、未知、损坏或超限数据保持只读，整件可取回，不会当作空槽拆卡。
 - 战甲 JSON 的 `xlverswarframe_initial_polarities` 与 `xlverswarframe_unlocked` 必须正好 12 项（索引 8 为光环槽默认极性，10..11 赋能必须 `none`）。
 - 组合计数与变更驱动属性刷新；不每 Tick 扫描战甲槽，不操作整个玩家的 capability 生命周期。
@@ -34,7 +35,7 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 ## 新增 Warframe 数据（测试期）
 
 - 测试战甲 `xlverswarframe:ash`（Ash）：按灰机 Wiki / Warframe 数据录入满级（30 级）生命 555、护甲 105、冲刺速度 1.15。基础数值按“原数值 / 1000”做百分比加成（`add_multiplied_base`）：生命 `+53.5%`（0.535）、护甲 `+10.5%`（0.105）、冲刺速度 `+15%`（0.15），面板“属性加成”与卡牌百分比同乘区相加。初始极性：普通 1、2 槽与光环槽为 Madurai，特殊功能槽与其余为空；基础容量 30。注意：Minecraft 属性公式里百分比乘在属性基础值上，玩家原版护甲基础值为 0，护甲百分比目前不会产生实际数值（卡牌同理）；属性上限（生命 1024 / 护甲 30）仍不由本模组处理。
-- 8 张 Warframe 战甲 MOD 卡（数值取各 MOD 满级表，属性为 `add_multiplied_base` 百分比，按 `per_rank` 逐级精确配置）：
+- 9 张 Warframe 战甲 MOD 卡（数值取各 MOD 满级表；8 张属性卡为 `add_multiplied_base` 百分比，统一采用线性缩放 `scaling: fusion_rank` + `base`，即 `实际值 = base × (等级 + 1)`，不再写 `per_rank` 数组；`base` 取满级值/(maxLevel+1) 并保留 5 位小数，使各等级显示四舍五入后与原表一致；腐蚀投射不写入玩家属性，其减甲值由光环代码按同一线性公式计算）：
 
 | 卡牌 | 极性 | 稀有度 | 槽位 | 等级 / 基础消耗 | 每级效果（0 级 → 满级） |
 | --- | --- | --- | --- | --- | --- |
@@ -46,6 +47,7 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 | 灵活装甲 Armored Agility | Vazarin | 稀有 | 普通 | 0–5 / 6 +1/级 | 冲刺 +2.5% → +15%，护甲 +6.7% → +40% |
 | 暗影生命力 Umbral Vitality | Umbra | 传说 | 普通 | 0–10 / 6 +1/级 | 生命 +9% → +100%（单卡档） |
 | 暗影纤维 Umbral Fiber | Umbra | 传说 | 普通 | 0–10 / 6 +1/级 | 护甲 +9% → +100%（单卡档） |
+| 腐蚀投射 Corrosive Projection | Naramon | 罕见 | 光环 | 0–5 / 2 +1/级 | 敌人护甲 −3% → −18%（每份） |
 
 - 冲突规则：同一卡牌物品 ID（同一卡牌族的不同变体）在一个战甲上只能安装一次——生命力与暗影生命力共用物品 `xlverswarframe:vitality`，钢铁纤维与暗影纤维共用物品 `xlverswarframe:steel_fiber`，因此自动互斥，无需额外冲突组；冲刺只能进入特殊功能槽。以后新增 Archon/Flawed/Parasitic Vitality 或 Flawed Steel Fiber 等只需作为同一物品下的新变体加入 JSON。
 - 卡面贴图为测试期直接使用 Fandom Wiki 的 MOD 原图（未裁剪缩放）；`icon` 字段与物品模型已接好，正式美术后续替换。
@@ -53,8 +55,8 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 
 ## 使用
 
-1. 战甲与卡牌可在创造模式的“Xlver‘s warframe”标签页获取；当前含 1 个战甲（Ash 按官方数据）、8 张 Warframe MOD 与奥罗金反应堆；测试用占位卡与占位战甲（frame_alpha/frame_beta、mod_normal/aura/special/arcane_vital/arcane_ward）已删除。
-2. 生存背包与创造背包标题左侧的小战甲图标用于打开/收起战甲装备界面（Curios 式独立容器界面）；快捷键默认未绑定，可在控制设置中绑定（绑定后按快捷键会直接打开战甲装备界面）。
+1. 战甲与卡牌可在创造模式的“Xlver‘s warframe”标签页获取；当前含 1 个战甲（Ash 按官方数据）、9 张 Warframe MOD（含 1 张光环卡“腐蚀投射”）与奥罗金反应堆；测试用占位卡与占位战甲（frame_alpha/frame_beta、mod_normal/aura/special/arcane_vital/arcane_ward）已删除。
+2. 生存背包与创造背包标题左侧的小战甲图标用于打开/收起战甲装备界面（独立容器界面）；快捷键默认未绑定，可在控制设置中绑定（绑定后按快捷键会直接打开战甲装备界面）。
 3. Alt + 左键拖动图标，松开保存本地偏移；配置界面可重置位置。位置只保存到客户端。
 4. 装备界面只负责穿脱战甲；先取下战甲，再放入泰辛工作台原生的“战甲改装”标签页。装备面板显示战甲名称、已装 MOD 数、套装进度（所有需要战甲槽位来源且当前件数 > 0 的套装，含主手/副手武器卡，例如“角斗士组合：1/4”）与“属性加成”列表：与工作台属性列同源，同属性合并显示，行数超过 5 行时显示右侧滚动条，支持滚轮与拖动滚动；悬停面板可查看详情。
 5. 改装页把战甲卡放入顶部宿主后，可点击/Shift 放入卡牌；点击槽左侧极性图标用福马改极性；点击“奥罗金催化剂”按钮翻倍基础容量（需背包持有材料）。

@@ -16,8 +16,8 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /**
- * Curios-style toggle button shown on the survival inventory screen, the creative inventory
- * screen and the Warframe inventory screen. Clicking it opens the Warframe inventory menu
+ * Toggle button shown on the survival inventory screen, the creative inventory screen and the
+ * Warframe inventory screen. Clicking it opens the Warframe inventory menu
  * (a real container with a real Warframe slot); clicking it there returns to the vanilla
  * inventory screen.
  */
@@ -72,8 +72,7 @@ public final class InventoryEntry {
         if (screen instanceof InventoryScreen inv && inv.width < 379 && inv.getRecipeBookComponent().isVisible()) {
             return null;
         }
-        // Curios hides its button on creative item tabs: CuriosButton.render only shows while
-        // CreativeModeInventoryScreen.isInventoryOpen() (the survival inventory tab) is true.
+        // Creative item tabs hide the button; only the survival inventory tab keeps it visible.
         if (screen instanceof CreativeModeInventoryScreen creative && !creative.isInventoryOpen()) {
             return null;
         }
@@ -147,8 +146,8 @@ public final class InventoryEntry {
             return;
         }
         if (screen instanceof WarframeScreen) {
-            // Curios-style: switch back to the vanilla inventory screen immediately and ask the
-            // server to move its menu back to the inventory menu, keeping the carried stack.
+            // Switch back to the vanilla inventory screen immediately and ask the server to move
+            // its menu back to the inventory menu, keeping the carried stack.
             ItemStack carried = player.containerMenu.getCarried();
             player.containerMenu.setCarried(ItemStack.EMPTY);
             player.containerMenu = player.inventoryMenu;

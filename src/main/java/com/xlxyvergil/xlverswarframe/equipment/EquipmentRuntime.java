@@ -68,7 +68,7 @@ public final class EquipmentRuntime implements EquipmentService {
         });
     }
 
-    /** Server main thread; opens the Curios-style inventory menu with the real Warframe slot. */
+    /** Server main thread; opens the inventory menu with the real Warframe slot. */
     static void openMenu(ServerPlayer player) {
         if (player == null || !player.isAlive() || player.isSpectator() || player.hasDisconnected()) return;
         if (!(player.containerMenu instanceof net.minecraft.world.inventory.InventoryMenu)) return;

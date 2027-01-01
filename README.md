@@ -16,7 +16,7 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 ## 已实现
 
 - 独立玩家战甲装备槽；槽中战甲及内部卡牌在死亡后永久保留，与 `keepInventory` 无关。
-- 战甲装备采用 Curios 式界面：生存背包、创造背包标题左侧的小图标都可点击；点击后打开独立的战甲装备容器界面（`WarframeMenu` 继承原版 `InventoryMenu`，左侧面板 + 真实战甲槽位，原版合成/护甲/副手/背包/快捷栏槽位全部保留），再点图标回到原版背包界面。战甲槽是真实容器槽位，拾取/放置/交换/Shift 快速转移/数字键/丢弃全部走原版 Slot 逻辑；面板与泰辛工作台同为暖金/象牙白配色。
+- 战甲装备采用 Curios 式界面：生存背包、创造背包标题左侧的小图标都可点击；点击后打开独立的战甲装备容器界面（`WarframeMenu` 继承原版 `InventoryMenu`，通过 `META-INF/accesstransformer.cfg` 放宽 `AbstractContainerMenu.menuType` 并在构造器中设为注册的菜单类型，与 Curios 的实现方式一致；左侧面板 + 真实战甲槽位，原版合成/护甲/副手/背包/快捷栏槽位全部保留），再点图标回到原版背包界面。战甲槽是真实容器槽位，拾取/放置/交换/Shift 快速转移/数字键/丢弃全部走原版 Slot 逻辑；面板与泰辛工作台同为暖金/象牙白配色。
 - 一个 `warframe` 宿主承载全部战甲变体；战甲卡牌按“卡牌族”各自注册物品 ID（例如 `xlverswarframe:vitality` 承载 `vitality` / `umbral_vitality` 两个变体，`xlverswarframe:steel_fiber` 承载 `steel_fiber` / `umbral_fiber`，其余单卡各自一个物品）；不保留旧共享物品 `warframe_mod` / `test_warframe` 的存档兼容。
 - 泰辛工作台原生“战甲改装”标签页：与购买、出售、强化、武器改装共用同一屏幕和标签条，不打开独立页面，也没有返回按钮。
 - 12 个槽位（逻辑索引：普通 0..7、光环 8、特殊 9、赋能 10..11）：

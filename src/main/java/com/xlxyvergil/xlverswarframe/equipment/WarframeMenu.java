@@ -1,5 +1,6 @@
 package com.xlxyvergil.xlverswarframe.equipment;
 
+import com.xlxyvergil.xlverswarframe.content.WarframeMenus;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -30,6 +31,9 @@ public final class WarframeMenu extends InventoryMenu {
 
     public WarframeMenu(int containerId, Inventory inventory) {
         super(inventory, true, inventory.player);
+        // InventoryMenu's constructor passes a null menu type; Forge's openScreen calls getType().
+        // Curios does the same: its access transformer widens AbstractContainerMenu.menuType.
+        this.menuType = WarframeMenus.WARFRAME.get();
         this.addSlot(new EquipmentSlot(equipmentContainer(inventory.player), inventory.player));
     }
 

@@ -1,12 +1,10 @@
 package com.xlxyvergil.xlverswarframe.content;
 
-import com.xlxyvergil.xlvlib.attribute.StaticAttributeModifiers;
+import com.xlxyvergil.xlvlib.attribute.StaticAttributeTooltips;
 import com.xlxyvergil.xlverswarframe.equipment.CorrosiveProjectionAura;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.modding.ModCardItem;
-import com.xlxyvergil.xlvlib.util.AttributeHelper;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
-import com.xlxyvergil.xlvlib.weapon.api.WeaponModTooltips;
 import net.minecraft.ChatFormatting;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
@@ -52,30 +50,8 @@ public final class WarframeModItem extends VariantItem implements ModCardItem {
             return;
         }
         FusionData fusion = FusionData.from(stack);
-        StaticAttributeModifiers.Result result = StaticAttributeModifiers.resolveFromJson(
-                definition.id(), WarframeVariants.MODS.rawJson(definition.id()), fusion);
-        List<Component> lines = new ArrayList<>();
-        if (result.isValid()) {
-            for (StaticAttributeModifiers.Resolved resolved : result.modifiers()) {
-                StaticAttributeModifiers.Display display = resolved.declaration().display();
-                if (display == null || display.hidden()) {
-                    continue;
-                }
-                var attribute = AttributeHelper.resolveAttribute(resolved.declaration().attributeId().toString());
-                if (attribute == null) {
-                    continue;
-                }
-                double value = resolved.amount() * display.scale();
-                if (display.absolute()) {
-                    value = Math.abs(value);
-                }
-                lines.add(WeaponModTooltips.formatModifierTooltip(value, display.format(),
-                                Component.translatable(attribute.getDescriptionId()))
-                        .withStyle(WeaponModTooltips.color(display.color())));
-            }
-        } else if (!result.isAbsent()) {
-            lines.add(Component.translatable("tooltip.xlverswarframe.invalid_data").withStyle(ChatFormatting.RED));
-        }
+        List<Component> lines = new ArrayList<>(StaticAttributeTooltips.lines(
+                definition.id(), WarframeVariants.MODS.rawJson(definition.id()), fusion));
         if (definition.id().equals(CorrosiveProjectionAura.CARD_ID)) {
             String percent = String.format(Locale.ROOT, "%.0f",
                     CorrosiveProjectionAura.reductionForLevel(fusion.level()) * 100.0D);

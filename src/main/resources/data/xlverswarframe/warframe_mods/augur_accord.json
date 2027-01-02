@@ -18,7 +18,7 @@
       "attribute": "xlvlib:shield_capacity",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.11666666666666665,
+      "base": 0.12,
       "display": {
         "color": "gold",
         "scale": 100,

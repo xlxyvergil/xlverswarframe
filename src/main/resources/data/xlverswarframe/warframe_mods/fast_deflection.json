@@ -31,7 +31,7 @@
       "attribute": "xlvlib:shield_regen_delay",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": -0.075,
+      "base": -0.08,
       "display": {
         "color": "gold",
         "scale": 100,
@@ -44,7 +44,7 @@
       "attribute": "xlvlib:shield_break_extra_delay",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": -0.075,
+      "base": -0.08,
       "display": {
         "color": "gold",
         "scale": 100,

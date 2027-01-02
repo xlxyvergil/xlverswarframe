@@ -18,7 +18,7 @@
       "attribute": "minecraft:generic.movement_speed",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.049999999999999996,
+      "base": 0.05,
       "display": {
         "color": "gold",
         "scale": 100,

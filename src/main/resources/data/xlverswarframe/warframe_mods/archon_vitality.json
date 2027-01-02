@@ -18,7 +18,7 @@
       "attribute": "minecraft:generic.max_health",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.09090909090909091,
+      "base": 0.09,
       "display": {
         "color": "gold",
         "scale": 100,

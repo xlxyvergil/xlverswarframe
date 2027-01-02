@@ -18,7 +18,7 @@
       "attribute": "xlvlib:shield_capacity",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.08333333333333333,
+      "base": 0.08,
       "display": {
         "color": "gold",
         "scale": 100,
@@ -31,7 +31,7 @@
       "attribute": "minecraft:generic.max_health",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.08333333333333333,
+      "base": 0.08,
       "display": {
         "color": "gold",
         "scale": 100,

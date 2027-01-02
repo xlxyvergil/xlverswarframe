@@ -21,7 +21,7 @@ import java.util.Set;
 final class ModFormat {
     static final String KEY = "xlverswarframe_mods";
     static final String LEVEL = "xlvlib_fusion_level";
-    private static final Set<String> CARD_KEYS = Set.of("xlcc_variant", "xlcc_series", LEVEL);
+    private static final Set<String> CARD_KEYS = Set.of("xlvlib_variant", "xlvlib_series", LEVEL);
     enum State { OK, UNKNOWN_VERSION, CORRUPT, LIMIT }
     record Data(State state, Map<Integer, CompoundTag> cards, Map<Integer, ModdingPolarity> overrides, boolean catalyzed) {
         private Data(State state) { this(state, Map.of(), Map.of(), false); }
@@ -87,8 +87,8 @@ final class ModFormat {
         if (!item.equals(StackNbt.save(stack))) return false;
         CompoundTag tag = ItemNbtHelper.getTag(stack);
         if (!CARD_KEYS.containsAll(tag.getAllKeys())) return false;
-        if (!"warframe_mod".equals(tag.getString("xlcc_series"))) return false;
-        String rawId = tag.getString("xlcc_variant");
+        if (!"warframe_mod".equals(tag.getString("xlvlib_series"))) return false;
+        String rawId = tag.getString("xlvlib_variant");
         ResourceLocation id = ResourceLocation.tryParse(rawId);
         return id != null && id.toString().equals(rawId) && !id.getPath().isEmpty()
                 && (!tag.contains(LEVEL) || tag.contains(LEVEL, Tag.TAG_INT) && tag.getInt(LEVEL) >= 0);

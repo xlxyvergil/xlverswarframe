@@ -19,8 +19,8 @@ import java.util.List;
  */
 public final class WarframeCreativeTab {
 
-    public static final ResourceLocation WARFRAME_ID = ResourceLocation.fromNamespaceAndPath(Xlverswarframe.MODID, "warframe");
-    public static final ResourceLocation CARDS_ID = ResourceLocation.fromNamespaceAndPath(Xlverswarframe.MODID, "cards");
+    public static final ResourceLocation WARFRAME_ID = LibCreativeTabs.pageId(Xlverswarframe.MODID, "warframe");
+    public static final ResourceLocation CARDS_ID = LibCreativeTabs.pageId(Xlverswarframe.MODID, "cards");
     private static final ResourceLocation ICON_FRAME_ID = ResourceLocation.fromNamespaceAndPath(Xlverswarframe.MODID, "ash");
     private static final ResourceLocation ICON_CARD_ID = ResourceLocation.fromNamespaceAndPath(Xlverswarframe.MODID, "vitality");
 

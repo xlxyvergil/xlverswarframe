@@ -28,7 +28,6 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 - 已实现光环卡 `xlverswarframe:corrosive_projection`（腐蚀投射）：Naramon、Uncommon、等级 0–5、基础容量消耗 2 + 每级 1（满级 7），每级使敌人护甲降低 3%，满级 18%；容量按上述光环规则增容（例如 Ash 默认 Madurai 光环槽失配时满级 +5，用福马改为 Naramon 后 +14），奥罗金反应堆只翻倍基础容量。光环效果是事件功能卡：在非玩家实体加入/加载世界时，由事件代码读取周围 64 格内玩家当前战甲光环槽的卡牌等级，按每人 `3% × (等级 + 1)` 线性累加，封顶 72%，给该实体的原版 `ARMOR` 属性添加 `MULTIPLY_TOTAL` 修饰符（满额时护甲乘数为 0.28）；之后不因玩家走位、换卡或增减附近玩家而刷新（仅重新加载实体时重新计算）。不增加玩家自定义属性，也不在玩家身上缓存/应用任何减甲效果；卡牌 tooltip 自行显示“敌人护甲 -N%”。白名单位于 `config/xlverswarframe-common.toml` 的 `corrosive_projection.whitelist`（实体类型 ID 列表，默认 `touhou_little_maid:maid`），白名单内实体不生效。
 - 两个赋能槽无容量消耗、无极性、不消耗福马，按卡牌物品 ID 去重（不同等级也不行）；规则已实现，当前数据包暂无赋能卡，后续通过数据包新增。
 - 改装件接入 Lib 等级与内融核心系统：tooltip 包含等级、极性、基础容量消耗、稀有度、槽位、限定：战甲模块、属性加成行、可换取 N 内融核心；可在泰辛“出售”页换取内融核心，在“强化”页消耗内融核心升级。
-- 测试用泰辛商店购买条目：`data/xlverswarframe/recipes/shop/*.json` 共 11 条（Ash 战甲、9 张卡牌、奥罗金反应堆），统一单价 1 个下界合金碎片；未加入裂罅碎银产出池。
 - 开发期只接受当前 12 槽 v2 装配格式；旧版、未知、损坏或超限数据保持只读，整件可取回，不会当作空槽拆卡。
 - 战甲 JSON 的 `xlverswarframe_initial_polarities` 与 `xlverswarframe_unlocked` 必须正好 12 项（索引 8 为光环槽默认极性，10..11 赋能必须 `none`）。
 - 组合计数与变更驱动属性刷新；不每 Tick 扫描战甲槽，不操作整个玩家的 capability 生命周期。

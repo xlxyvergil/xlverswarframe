@@ -3,17 +3,14 @@
   "translationKey": "item.xlverswarframe.carnis_carapace",
   "rarity": "minecraft:uncommon",
   "icon": "xlverswarframe:item/carnis_carapace",
-  "item": "xlverswarframe:carnis_carapace",
-  "modelPredicateValue": 10,
-  "slotGroups": [
-    "xlvlib:normal"
-  ],
   "maxLevel": 5,
   "xlvlib_modding": {
     "polarity": "vazarin",
     "capacityCost": 4,
     "capacityPerLevel": 1
   },
+  "group": "carnis_carapace",
+  "slotGroup": "xlverswarframe:normal",
   "xlvlib_attribute_modifiers": [
     {
       "id": "xlverswarframe:carnis_carapace/armor",
@@ -21,7 +18,7 @@
       "attribute": "minecraft:generic.armor",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.09167,
+      "base": 0.09166666666666667,
       "display": {
         "color": "gold",
         "scale": 100,
@@ -34,7 +31,7 @@
       "attribute": "minecraft:generic.max_health",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.03334,
+      "base": 0.03333333333333333,
       "display": {
         "color": "gold",
         "scale": 100,

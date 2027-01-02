@@ -20,7 +20,7 @@ mandatory=true
 
 [[dependencies.${mod_id}]]
 modId="xlvlib"
-versionRange="[0.5.7,)"
+versionRange="[0.5.8,)"
 mandatory=true
 ordering="AFTER"
 side="BOTH"

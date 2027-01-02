@@ -13,9 +13,10 @@ archivesBaseName = "xlverswarframe"
 java.toolchain.languageVersion = JavaLanguageVersion.of(17)
 
 // Keep verification classes out of main even when building with -PdGame.
-if (providers.gradleProperty('dGame').isPresent()) {
+def cardsGame = providers.gradleProperty('cardsGame').isPresent()
+if (cardsGame || providers.gradleProperty('dGame').isPresent()) {
     sourceSets.create('gameTest') {
-        java.srcDir 'verification/game'
+        java.srcDir(cardsGame ? 'verification/cards' : 'verification/game')
         compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
         runtimeClasspath += sourceSets.main.runtimeClasspath
     }
@@ -83,7 +84,7 @@ repositories {
 
 // Lib's devJar has official classes but embeds production SRG dependencies.
 // Preserve its manifest and refmap; replace only the nested jars on the dev classpath.
-def libDev = file(providers.gradleProperty('xlvlibDevJar').getOrElse('../../../TCCLib/TCCLib 1.20.1/tcclib/build/devlibs/xlvlib-0.5.7-1.20.1.jar'))
+def libDev = file(providers.gradleProperty('xlvlibDevJar').getOrElse('../../../xlvlib/xlvlib 1.20.1/xlvlib/build/devlibs/xlvlib-0.5.8-1.20.1.jar'))
 def devLib = tasks.register('prepareXlvlibDev', Jar) {
     archiveFileName = libDev.name
     destinationDirectory = layout.buildDirectory.dir('devlibs')

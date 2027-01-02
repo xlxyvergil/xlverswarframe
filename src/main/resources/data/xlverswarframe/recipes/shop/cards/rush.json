@@ -1,0 +1,8 @@
+{
+  "type": "xlvlib:shop_entry",
+  "shop": "xlverswarframe:card_shop",
+  "item": "xlverswarframe:special",
+  "variant": "xlverswarframe:rush",
+  "currency": "minecraft:netherite_scrap",
+  "price": 1
+}

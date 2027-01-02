@@ -16,7 +16,7 @@ public final class CandidateRules {
     public enum Result { ACCEPT, INVALID, OVER_CAPACITY }
 
     /** Resolved server-side definition; IDs, item identity and costs must never be accepted from a client. */
-    public record Card(String id, String itemId, Kind kind, boolean applicable,
+    public record Card(String id, String groupId, Kind kind, boolean applicable,
                        long cost, long auraCapacity) { }
 
     public record Slot(boolean unlocked, Card card) { }
@@ -33,7 +33,7 @@ public final class CandidateRules {
             return Result.INVALID;
         }
         Set<String> ids = new HashSet<>();
-        Set<String> items = new HashSet<>();
+        Set<String> groups = new HashSet<>();
         long used = 0;
         long capacity = baseCapacity;
         for (int i = 0; i < SLOT_COUNT; i++) {
@@ -42,11 +42,11 @@ public final class CandidateRules {
             Card card = slot.card();
             if (card == null) continue;
             if (!slot.unlocked() || card.id() == null || card.id().isBlank()
-                    || card.itemId() == null || card.itemId().isBlank()
+                    || card.groupId() == null || card.groupId().isBlank()
                     || card.kind() == null || !card.applicable()
                     || card.cost() < 0 || card.cost() > 999_999
                     || card.auraCapacity() < 0 || card.auraCapacity() > 1_999_998
-                    || !ids.add(card.id()) || !items.add(card.itemId())) return Result.INVALID;
+                    || !ids.add(card.id()) || !groups.add(card.groupId())) return Result.INVALID;
             if (i == AURA_SLOT) {
                 if (card.kind() != Kind.AURA || card.cost() != 0) return Result.INVALID;
                 capacity += card.auraCapacity();

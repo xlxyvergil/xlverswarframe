@@ -1,6 +1,7 @@
 package com.xlxyvergil.xlverswarframe.loot;
 
 import com.xlxyvergil.xlverswarframe.Xlverswarframe;
+import com.xlxyvergil.xlverswarframe.config.WarframeConfig;
 import com.xlxyvergil.xlverswarframe.content.WarframeItems;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
@@ -50,7 +51,11 @@ public final class WarframeLootHandler {
         if (!targets(event.getName())) {
             return;
         }
-        addItemPool(event.getTable());
+        boolean nether = NETHER_TABLES.contains(event.getName());
+        addItemPool(event.getTable(), POOL_NAME, WarframeItems.REACTOR.get(),
+                nether ? WarframeConfig.orokinReactorLootNetherChance() : WarframeConfig.orokinReactorLootEndChance(),
+                nether ? WarframeConfig.orokinReactorLootNetherMin() : WarframeConfig.orokinReactorLootEndMin(),
+                nether ? WarframeConfig.orokinReactorLootNetherMax() : WarframeConfig.orokinReactorLootEndMax());
     }
 
     /** 追加与 Lib 催化剂相同形状的独立低几率池。 */

@@ -1,7 +1,7 @@
 package com.xlxyvergil.xlverswarframe.content;
 
 import com.xlxyvergil.xlvlib.attribute.StaticAttributeTooltips;
-import com.xlxyvergil.xlverswarframe.equipment.CorrosiveProjectionAura;
+import com.xlxyvergil.xlverswarframe.effects.ModEffectRegistry;
 import com.xlxyvergil.xlvlib.fusion.FusionData;
 import com.xlxyvergil.xlvlib.modding.ModCardItem;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
@@ -52,12 +52,7 @@ public final class WarframeModItem extends VariantItem implements ModCardItem {
         FusionData fusion = FusionData.from(stack);
         List<Component> lines = new ArrayList<>(StaticAttributeTooltips.lines(
                 definition.id(), WarframeVariants.MODS.rawJson(definition.id()), fusion));
-        if (definition.id().equals(CorrosiveProjectionAura.CARD_ID)) {
-            String percent = String.format(Locale.ROOT, "%.0f",
-                    CorrosiveProjectionAura.reductionForLevel(fusion.level()) * 100.0D);
-            lines.add(Component.translatable("tooltip.xlverswarframe.corrosive_projection", percent)
-                    .withStyle(ChatFormatting.GOLD));
-        }
+        lines.addAll(ModEffectRegistry.tooltip(definition.id(), fusion.level()));
         if (!lines.isEmpty()) {
             tooltip.add(Component.literal(""));
             tooltip.addAll(lines);

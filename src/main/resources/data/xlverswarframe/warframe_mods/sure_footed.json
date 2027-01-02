@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.sure_footed",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/sure_footed",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "group": "sure_footed",
+  "slotGroup": "xlverswarframe:special"
+}

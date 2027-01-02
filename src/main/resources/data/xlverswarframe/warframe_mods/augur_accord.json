@@ -1,0 +1,29 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.augur_accord",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/augur_accord",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "augur_accord",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:augur_accord/shield",
+      "key": "shield",
+      "attribute": "xlvlib:shield_capacity",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.11666666666666665,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

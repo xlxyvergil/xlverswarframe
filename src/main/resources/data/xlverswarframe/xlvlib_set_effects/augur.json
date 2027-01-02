@@ -1,0 +1,15 @@
+{
+  "translationKey": "gui.xlverswarframe.set.augur",
+  "members": [
+    {
+      "card": "xlverswarframe:augur_accord",
+      "mod": "xlverswarframe",
+      "slots": ["xlverswarframe:equipped", "xlvlib:main_hand", "xlvlib:off_hand"]
+    },
+    {
+      "card": "hamstercore:augur_pact",
+      "mod": "hamstercore",
+      "slots": ["xlvlib:main_hand", "xlvlib:off_hand"]
+    }
+  ]
+}

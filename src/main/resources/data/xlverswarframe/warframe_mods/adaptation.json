@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.adaptation",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/adaptation",
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "adaptation",
+  "slotGroup": "xlverswarframe:normal"
+}

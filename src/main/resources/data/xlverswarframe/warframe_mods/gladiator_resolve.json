@@ -1,0 +1,29 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.gladiator_resolve",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/gladiator_resolve",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "gladiator_resolve",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:gladiator_resolve/health",
+      "key": "health",
+      "attribute": "minecraft:generic.max_health",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.06666666666666667,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

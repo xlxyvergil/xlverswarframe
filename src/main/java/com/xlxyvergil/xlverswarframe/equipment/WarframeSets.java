@@ -28,6 +28,7 @@ public enum WarframeSets implements EffectsService {
             }
         });
         SetEffects.registerSet(UmbralSet.ID);
+        SetEffects.registerSet(InstalledMods.AUGUR_SET);
     }
 
     static SetEffects.Result result(ServerPlayer player) { return SetEffects.live(player, UmbralSet.ID); }

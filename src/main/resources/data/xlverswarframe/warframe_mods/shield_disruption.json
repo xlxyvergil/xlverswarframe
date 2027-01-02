@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.shield_disruption",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/shield_disruption",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "shield_disruption",
+  "slotGroup": "xlverswarframe:aura"
+}

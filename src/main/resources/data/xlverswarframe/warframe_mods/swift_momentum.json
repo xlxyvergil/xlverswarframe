@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.swift_momentum",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/swift_momentum",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "swift_momentum",
+  "slotGroup": "xlverswarframe:aura"
+}

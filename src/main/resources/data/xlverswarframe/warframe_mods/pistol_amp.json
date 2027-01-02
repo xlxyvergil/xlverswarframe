@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.pistol_amp",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/pistol_amp",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "pistol_amp",
+  "slotGroup": "xlverswarframe:aura"
+}

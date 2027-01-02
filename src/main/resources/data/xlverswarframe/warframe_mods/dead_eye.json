@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.dead_eye",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/dead_eye",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "dead_eye",
+  "slotGroup": "xlverswarframe:aura"
+}

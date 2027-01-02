@@ -1,0 +1,29 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.catalyzing_shields",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/catalyzing_shields",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 10,
+    "capacityPerLevel": 1
+  },
+  "group": "catalyzing_shields",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:catalyzing_shields/shield",
+      "key": "shield",
+      "attribute": "xlvlib:shield_capacity",
+      "operation": "add_multiplied_total",
+      "scaling": "fusion_rank",
+      "base": -0.2,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

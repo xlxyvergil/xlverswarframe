@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.dreamers_bond",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/dreamers_bond",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "none",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "dreamers_bond",
+  "slotGroup": "xlverswarframe:aura"
+}

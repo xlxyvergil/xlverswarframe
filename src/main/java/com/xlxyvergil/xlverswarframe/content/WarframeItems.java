@@ -14,17 +14,13 @@ public final class WarframeItems {
             DeferredRegister.create(ForgeRegistries.ITEMS, Xlverswarframe.MODID);
     public static final RegistryObject<Item> WARFRAME = ITEMS.register("warframe", () -> new VariantItem(true));
 
-    // One item per mod family; conflicting variants (for example Vitality / Umbral Vitality) share the same item ID.
-    public static final RegistryObject<Item> VITALITY = ITEMS.register("vitality", WarframeModItem::new);
-    public static final RegistryObject<Item> STEEL_FIBER = ITEMS.register("steel_fiber", WarframeModItem::new);
-    public static final RegistryObject<Item> RUSH = ITEMS.register("rush", WarframeModItem::new);
-    public static final RegistryObject<Item> GLADIATOR_AEGIS = ITEMS.register("gladiator_aegis", WarframeModItem::new);
-    public static final RegistryObject<Item> CARNIS_CARAPACE = ITEMS.register("carnis_carapace", WarframeModItem::new);
-    public static final RegistryObject<Item> ARMORED_AGILITY = ITEMS.register("armored_agility", WarframeModItem::new);
-    public static final RegistryObject<Item> CORROSIVE_PROJECTION = ITEMS.register("corrosive_projection", WarframeModItem::new);
+    // Slot hosts: item id equals slot group id, matching XLVLib's pure-datapack card contract.
+    public static final RegistryObject<Item> NORMAL = ITEMS.register("normal", WarframeModItem::new);
+    public static final RegistryObject<Item> AURA = ITEMS.register("aura", WarframeModItem::new);
+    public static final RegistryObject<Item> SPECIAL = ITEMS.register("special", WarframeModItem::new);
+    public static final RegistryObject<Item> ARCANE = ITEMS.register("arcane", WarframeModItem::new);
 
-    public static final List<RegistryObject<Item>> MOD_ITEMS = List.of(
-            VITALITY, STEEL_FIBER, RUSH, GLADIATOR_AEGIS, CARNIS_CARAPACE, ARMORED_AGILITY, CORROSIVE_PROJECTION);
+    public static final List<RegistryObject<Item>> MOD_ITEMS = List.of(NORMAL, AURA, SPECIAL, ARCANE);
 
     /** 战甲专用的容量翻倍材料，由本模组自行注册，战利品箱获取。 */
     public static final RegistryObject<Item> REACTOR = ITEMS.register("orokin_reactor",

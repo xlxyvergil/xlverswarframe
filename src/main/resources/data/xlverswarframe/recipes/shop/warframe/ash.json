@@ -1,0 +1,8 @@
+{
+  "type": "xlvlib:shop_entry",
+  "shop": "xlverswarframe:warframe_shop",
+  "item": "xlverswarframe:warframe",
+  "variant": "xlverswarframe:ash",
+  "currency": "minecraft:netherite_scrap",
+  "price": 1
+}

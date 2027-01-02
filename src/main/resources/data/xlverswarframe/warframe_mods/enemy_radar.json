@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.enemy_radar",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/enemy_radar",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "enemy_radar",
+  "slotGroup": "xlverswarframe:aura"
+}

@@ -3,11 +3,6 @@
   "translationKey": "item.xlverswarframe.umbral_fiber",
   "rarity": "minecraft:epic",
   "icon": "xlverswarframe:item/umbral_fiber",
-  "item": "xlverswarframe:steel_fiber",
-  "modelPredicateValue": 13,
-  "slotGroups": [
-    "xlvlib:normal"
-  ],
   "maxLevel": 10,
   "xlvlib_modding": {
     "polarity": "umbra",
@@ -28,5 +23,7 @@
         "format": "%.0f%%"
       }
     }
-  ]
+  ],
+  "group": "steel_fiber",
+  "slotGroup": "xlverswarframe:normal"
 }

@@ -1,8 +1,8 @@
 {
   "series": "warframe",
   "translationKey": "item.xlverswarframe.ash",
-  "rarity": "minecraft:common",
-  "icon": "minecraft:item/netherite_chestplate",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/ash",
   "modelPredicateValue": 3,
   "xlverswarframe_initial_polarities": [
     "madurai",

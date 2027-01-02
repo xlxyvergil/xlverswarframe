@@ -21,6 +21,8 @@ public final class WarframeCreativeTab {
 
     public static final ResourceLocation WARFRAME_ID = new ResourceLocation(Xlverswarframe.MODID, "warframe");
     public static final ResourceLocation CARDS_ID = new ResourceLocation(Xlverswarframe.MODID, "cards");
+    private static final ResourceLocation ICON_FRAME_ID = new ResourceLocation(Xlverswarframe.MODID, "ash");
+    private static final ResourceLocation ICON_CARD_ID = new ResourceLocation(Xlverswarframe.MODID, "vitality");
 
     private WarframeCreativeTab() { }
 
@@ -29,12 +31,12 @@ public final class WarframeCreativeTab {
         LibCreativeTabs.register(WARFRAME_ID,
                 builder -> builder
                         .title(Component.translatable("itemGroup.xlverswarframe.warframe"))
-                        .icon(() -> new ItemStack(WarframeItems.WARFRAME.get())),
+                        .icon(() -> WarframeVariants.createFrame(ICON_FRAME_ID)),
                 WarframeCreativeTab::frameEntries);
         LibCreativeTabs.register(CARDS_ID,
                 builder -> builder
                         .title(Component.translatable("itemGroup.xlverswarframe.cards"))
-                        .icon(() -> new ItemStack(WarframeItems.NORMAL.get())),
+                        .icon(() -> WarframeVariants.createMod(ICON_CARD_ID)),
                 WarframeCreativeTab::cardEntries);
     }
 

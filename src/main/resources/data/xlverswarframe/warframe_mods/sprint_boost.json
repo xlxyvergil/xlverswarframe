@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.sprint_boost",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/sprint_boost",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "sprint_boost",
+  "slotGroup": "xlverswarframe:aura"
+}

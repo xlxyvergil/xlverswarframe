@@ -48,13 +48,6 @@ public final class WarframeClientBootstrap {
                         var def = WarframeVariants.frame(stack);
                         return def == null ? 0 : def.modelPredicateValue();
                     });
-            for (var modItem : WarframeItems.MOD_ITEMS) {
-                ItemProperties.register(modItem.get(), predicate,
-                        (stack, level, entity, seed) -> {
-                            var def = WarframeVariants.mod(stack);
-                            return def == null ? 0 : def.modelPredicateValue();
-                        });
-            }
         });
     }
 }

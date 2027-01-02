@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.shotgun_amp",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/shotgun_amp",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "shotgun_amp",
+  "slotGroup": "xlverswarframe:aura"
+}

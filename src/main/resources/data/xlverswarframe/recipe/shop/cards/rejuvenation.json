@@ -1,0 +1,8 @@
+{
+  "type": "xlvlib:shop_entry",
+  "shop": "xlverswarframe:card_shop",
+  "item": "xlverswarframe:aura",
+  "variant": "xlverswarframe:rejuvenation",
+  "currency": "minecraft:netherite_scrap",
+  "price": 1
+}

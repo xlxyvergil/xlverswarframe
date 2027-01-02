@@ -18,9 +18,24 @@ repositories {
     mavenCentral()
 }
 
+def cardsGame = providers.gradleProperty('cardsGame').isPresent()
+if (cardsGame) {
+    sourceSets.create('cardsTest') {
+        java.srcDir 'verification/cards'
+        compileClasspath += sourceSets.main.output + sourceSets.main.compileClasspath
+        runtimeClasspath += sourceSets.main.runtimeClasspath
+    }
+}
 neoForge {
     version = project.neo_version
     runs {
+        if (cardsGame) {
+            cardsServer {
+                type = 'gameTestServer'
+                gameDirectory = project.layout.projectDirectory.dir('run-cards-test')
+                sourceSet = sourceSets.cardsTest
+            }
+        }
         client {
             client()
         }
@@ -35,13 +50,14 @@ neoForge {
     mods {
         "${mod_id}" {
             sourceSet sourceSets.main
+            if (cardsGame) sourceSet sourceSets.cardsTest
         }
     }
 }
 
 // 本地联调：默认指向同工作区的 XLVLib 1.21.1 构建产物；可用 -PlocalXlvlibJar=<jar> 覆盖。
 def localXlvlibJar = project.findProperty('localXlvlibJar')
-        ?: '../../../TCCLib/TCCLib 1.21.1/tcclib/build/libs/xlvlib-0.5.5-1.21.1.jar'
+        ?: '../../../xlvlib/xlvlib 1.21.1/xlvlib/build/libs/xlvlib-0.5.8-1.21.1.jar'
 
 dependencies {
     def resolvedXlvlibJar = project.file(localXlvlibJar.toString())

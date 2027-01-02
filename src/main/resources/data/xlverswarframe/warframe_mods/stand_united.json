@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.stand_united",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/stand_united",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "stand_united",
+  "slotGroup": "xlverswarframe:aura"
+}

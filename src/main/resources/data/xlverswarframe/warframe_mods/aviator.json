@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.aviator",
+  "rarity": "minecraft:common",
+  "icon": "xlverswarframe:item/aviator",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "aviator",
+  "slotGroup": "xlverswarframe:special"
+}

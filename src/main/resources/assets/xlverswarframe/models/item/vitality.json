@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "xlverswarframe:item/vitality"
-  },
-  "overrides": [
-    {"predicate": {"xlverswarframe:variant": 12}, "model": "xlverswarframe:item/umbral_vitality"}
-  ]
-}

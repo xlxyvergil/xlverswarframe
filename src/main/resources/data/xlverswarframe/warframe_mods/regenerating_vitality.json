@@ -1,0 +1,29 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.regenerating_vitality",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/regenerating_vitality",
+  "maxLevel": 10,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "vitality",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:regenerating_vitality/health",
+      "key": "health",
+      "attribute": "minecraft:generic.max_health",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.06818181818181818,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

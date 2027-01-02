@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.vigilante_pursuit",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/vigilante_pursuit",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "vigilante_pursuit",
+  "slotGroup": "xlverswarframe:special"
+}

@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.evasive_recovery",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/evasive_recovery",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "evasive_recovery",
+  "slotGroup": "xlverswarframe:normal"
+}

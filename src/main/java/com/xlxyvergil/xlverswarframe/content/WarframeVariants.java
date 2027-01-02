@@ -1,11 +1,13 @@
 package com.xlxyvergil.xlverswarframe.content;
 
-import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.xlxyvergil.xlvlib.registry.LibRarities;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDatapackSource;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantDefinition;
 import com.xlxyvergil.xlvlib.variant.plain.ItemVariantNbt;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModDefinitionHeader;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModDefinitionParser;
+import com.xlxyvergil.xlverswarframe.Xlverswarframe;
 import com.xlxyvergil.xlverswarframe.workbench.CandidateRules;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -18,26 +20,33 @@ import net.minecraft.world.item.Rarity;
 public final class WarframeVariants {
     public static final String FRAME_SERIES = "warframe";
     public static final String MOD_SERIES = "warframe_mod";
-    public static final String ITEM_FIELD = "item";
     public static final ItemVariantDatapackSource FRAMES = ItemVariantDatapackSource.register(new ItemVariantDatapackSource("warframes"));
-    public static final ItemVariantDatapackSource MODS = ItemVariantDatapackSource.register(new ItemVariantDatapackSource("warframe_mods"));
+    public static final ItemVariantDatapackSource MODS = ItemVariantDatapackSource.register(
+            new ItemVariantDatapackSource("warframe_mods", WeaponModDefinitionParser::parse));
     private WarframeVariants() { }
 
     public static ItemVariantDefinition frame(ItemStack stack) {
         return definition(stack, WarframeItems.WARFRAME.get(), FRAMES, FRAME_SERIES);
     }
 
-    /** Item that owns this card variant (from the definition's {@code item} field); null if invalid. */
-    public static Item modItem(ResourceLocation id) {
+    private static WeaponModDefinitionHeader modHeader(ResourceLocation id) {
         if (id == null) return null;
         ItemVariantDefinition def = MODS.find(id);
         if (def == null || !MOD_SERIES.equals(def.series())) return null;
         JsonObject raw = MODS.rawJson(id);
-        if (raw == null || !raw.has(ITEM_FIELD)) return null;
-        JsonElement value = raw.get(ITEM_FIELD);
-        if (value == null || !value.isJsonPrimitive() || !value.getAsJsonPrimitive().isString()) return null;
-        ResourceLocation itemId = ResourceLocation.tryParse(value.getAsString());
-        Item item = itemId == null ? null : BuiltInRegistries.ITEM.get(itemId);
+        if (raw == null) return null;
+        try {
+            return WeaponModDefinitionHeader.parse(id, raw);
+        } catch (RuntimeException invalid) {
+            return null;
+        }
+    }
+
+    /** Slot host item named by the definition's {@code slotGroup}; null if invalid. */
+    public static Item modItem(ResourceLocation id) {
+        WeaponModDefinitionHeader header = modHeader(id);
+        if (header == null || !Xlverswarframe.MODID.equals(header.identity().slotGroupId().getNamespace())) return null;
+        Item item = BuiltInRegistries.ITEM.get(header.identity().slotGroupId());
         return item instanceof WarframeModItem ? item : null;
     }
 

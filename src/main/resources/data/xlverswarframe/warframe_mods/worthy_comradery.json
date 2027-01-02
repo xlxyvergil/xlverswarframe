@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.worthy_comradery",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/worthy_comradery",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "worthy_comradery",
+  "slotGroup": "xlverswarframe:aura"
+}

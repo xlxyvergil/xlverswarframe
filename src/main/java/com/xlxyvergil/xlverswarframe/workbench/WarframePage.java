@@ -39,7 +39,7 @@ public final class WarframePage implements NativeHostAdapter {
             String group = i < NORMAL_SLOTS ? "normal" : i == AURA_SLOT ? "aura" : i == SPECIAL_SLOT ? "special" : "arcane";
             int index = i < NORMAL_SLOTS ? i : Math.max(0, i - ARCANE_START);
             specs.add(new NativePage.SlotSpec(i,
-                    ResourceLocation.fromNamespaceAndPath(i < NORMAL_SLOTS ? "xlvlib" : Xlverswarframe.MODID, group),
+                    ResourceLocation.fromNamespaceAndPath(Xlverswarframe.MODID, group),
                     index, i < ARCANE_START, "bench.xlverswarframe." + group));
         }
         TeshinPages.registerNative(new NativePage(ID, "menu.xlverswarframe.bench", 64, specs, INSTANCE));

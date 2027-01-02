@@ -1,0 +1,14 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.steel_charge",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/steel_charge",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "madurai",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "steel_charge",
+  "slotGroup": "xlverswarframe:aura"
+}

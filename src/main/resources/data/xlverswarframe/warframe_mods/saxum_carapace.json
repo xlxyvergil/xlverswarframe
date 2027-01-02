@@ -1,0 +1,42 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.saxum_carapace",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/saxum_carapace",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "saxum_carapace",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:saxum_carapace/armor",
+      "key": "armor",
+      "attribute": "minecraft:generic.armor",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.09166666666666667,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:saxum_carapace/health",
+      "key": "health",
+      "attribute": "minecraft:generic.max_health",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.03333333333333333,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

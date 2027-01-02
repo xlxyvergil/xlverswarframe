@@ -76,11 +76,10 @@ public final class CorrosiveProjectionAura {
         return Math.min(MAX_REDUCTION, total);
     }
 
-    /** Reads the player's equipped Warframe aura slot at event time; nothing is stored on the player. */
+    /** Join events consume the already refreshed snapshot, never the player's item NBT. */
     static double equippedReduction(ServerPlayer player) {
-        ItemStack frame = EquipmentRuntime.data(player).getItem(0);
-        if (frame.isEmpty()) return 0.0D;
-        return cardReduction(CandidateAdapter.read(frame));
+        var level = InstalledMods.auraLevel(player, CARD_ID);
+        return level.isPresent() ? reductionForLevel(level.getAsInt()) : 0.0D;
     }
 
     /** Applies (or clears) the armor modifier: ADD_MULTIPLIED_TOTAL -0.72 yields the 0.28 minimum. */

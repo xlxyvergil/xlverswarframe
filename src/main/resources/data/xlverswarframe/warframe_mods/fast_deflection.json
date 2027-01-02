@@ -1,0 +1,55 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.fast_deflection",
+  "rarity": "minecraft:uncommon",
+  "icon": "xlverswarframe:item/fast_deflection",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 2,
+    "capacityPerLevel": 1
+  },
+  "group": "fast_deflection",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:fast_deflection/shield_regen",
+      "key": "shield_regen",
+      "attribute": "xlvlib:shield_regen_multiplier",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.15,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:fast_deflection/shield_regen_delay",
+      "key": "shield_regen_delay",
+      "attribute": "xlvlib:shield_regen_delay",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": -0.075,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:fast_deflection/shield_break_extra_delay",
+      "key": "shield_break_extra_delay",
+      "attribute": "xlvlib:shield_break_extra_delay",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": -0.075,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

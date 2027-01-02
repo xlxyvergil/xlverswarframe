@@ -1,0 +1,55 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.vigilante_vigor",
+  "rarity": "minecraft:common",
+  "icon": "xlverswarframe:item/vigilante_vigor",
+  "maxLevel": 5,
+  "xlvlib_modding": {
+    "polarity": "vazarin",
+    "capacityCost": 4,
+    "capacityPerLevel": 1
+  },
+  "group": "vigilante_vigor",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:vigilante_vigor/shield_regen",
+      "key": "shield_regen",
+      "attribute": "xlvlib:shield_regen_multiplier",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.09999999999999999,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:vigilante_vigor/shield_regen_delay",
+      "key": "shield_regen_delay",
+      "attribute": "xlvlib:shield_regen_delay",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": -0.049999999999999996,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    },
+    {
+      "id": "xlverswarframe:vigilante_vigor/shield_break_extra_delay",
+      "key": "shield_break_extra_delay",
+      "attribute": "xlvlib:shield_break_extra_delay",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": -0.049999999999999996,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

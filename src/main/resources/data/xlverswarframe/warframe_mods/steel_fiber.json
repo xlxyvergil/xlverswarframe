@@ -3,17 +3,14 @@
   "translationKey": "item.xlverswarframe.steel_fiber",
   "rarity": "minecraft:common",
   "icon": "xlverswarframe:item/steel_fiber",
-  "item": "xlverswarframe:steel_fiber",
-  "modelPredicateValue": 7,
-  "slotGroups": [
-    "xlvlib:normal"
-  ],
   "maxLevel": 10,
   "xlvlib_modding": {
     "polarity": "vazarin",
     "capacityCost": 4,
     "capacityPerLevel": 1
   },
+  "group": "steel_fiber",
+  "slotGroup": "xlverswarframe:normal",
   "xlvlib_attribute_modifiers": [
     {
       "id": "xlverswarframe:steel_fiber/armor",
@@ -21,7 +18,7 @@
       "attribute": "minecraft:generic.armor",
       "operation": "add_multiplied_base",
       "scaling": "fusion_rank",
-      "base": 0.09091,
+      "base": 0.09090909090909091,
       "display": {
         "color": "gold",
         "scale": 100,

@@ -8,6 +8,7 @@ import com.xlxyvergil.xlvlib.fusion.FusionUpgradeUtil;
 import com.xlxyvergil.xlvlib.modding.ModdingCapacity;
 import com.xlxyvergil.xlvlib.modding.ModdingMetadata;
 import com.xlxyvergil.xlvlib.modding.ModdingPolarity;
+import com.xlxyvergil.xlvlib.weapon.api.WeaponModDefinitionHeader;
 import com.xlxyvergil.xlvlib.registry.LibRarities;
 import com.xlxyvergil.xlvlib.util.ItemNbtHelper;
 import com.xlxyvergil.xlverswarframe.content.WarframeVariants;
@@ -22,11 +23,11 @@ import java.util.*;
 /** Trusted server-thread operations. Read-only; inventory ownership is enforced by Lib. */
 public final class CandidateAdapter implements WorkbenchService {
     public static final CandidateAdapter INSTANCE = new CandidateAdapter();
-    private static final String ALLOW = "xlverswarframe_applicability", ITEM = "item";
+    private static final String ALLOW = "xlverswarframe_applicability";
     private static final String UNLOCKED = "xlverswarframe_unlocked", CAPACITY = "xlverswarframe_capacity";
     private static final Set<String> COMMON = Set.of("series", "translationKey", "rarity", "icon", "modelPredicateValue", "xlvlib_attribute_modifiers");
     private static final Set<String> FRAME = Set.of(UNLOCKED, CAPACITY, "xlverswarframe_initial_polarities");
-    private static final Set<String> MOD = Set.of(ALLOW, ITEM, "slotGroups", "maxLevel", ModdingMetadata.JSON_KEY);
+    private static final Set<String> MOD = Set.of(ALLOW, "slotGroup", "group", "maxLevel", ModdingMetadata.JSON_KEY);
     private CandidateAdapter() {}
 
     public enum Status { OK, INVALID_HOST, UNKNOWN_VERSION, CORRUPT, LIMIT, UNKNOWN_CARD, INVALID_LEVEL,
@@ -59,7 +60,7 @@ public final class CandidateAdapter implements WorkbenchService {
         return parsed != null && !parsed.getPath().isEmpty() && parsed.toString().equals(id) ? id : null;
     }
     static Status applicability(JsonObject raw, String host) {
-        if (!supported(raw, false) || !raw.has(ITEM) || fullId(raw.get(ITEM)) == null) return Status.UNSUPPORTED_DECLARATION;
+        if (!supported(raw, false)) return Status.UNSUPPORTED_DECLARATION;
         if (!raw.has(ALLOW)) return Status.OK;
         if (!raw.get(ALLOW).isJsonArray()) return Status.UNSUPPORTED_DECLARATION;
         boolean found = false;
@@ -128,12 +129,18 @@ public final class CandidateAdapter implements WorkbenchService {
             var def = WarframeVariants.mod(card);
             if (def == null || !saved.equals(StackNbt.save(card))) return new Snapshot(Status.UNKNOWN_CARD);
             JsonObject raw = WarframeVariants.MODS.rawJson(def.id());
+            if (raw == null) return new Snapshot(Status.UNKNOWN_CARD);
             Status allowed = applicability(raw, frame.id().toString());
             if (allowed != Status.OK) return new Snapshot(allowed);
-            if (def.slotGroups().size() != 1 || !raw.has("slotGroups") || !raw.get("slotGroups").isJsonArray()
-                    || raw.getAsJsonArray("slotGroups").size() != 1) return new Snapshot(Status.UNSUPPORTED_DECLARATION);
-            CandidateRules.Kind kind = switch (def.slotGroups().iterator().next().toString()) {
-                case "xlvlib:normal" -> CandidateRules.Kind.NORMAL;
+            WeaponModDefinitionHeader header;
+            try {
+                header = WeaponModDefinitionHeader.parse(def.id(), raw);
+            } catch (RuntimeException invalid) {
+                return new Snapshot(Status.UNSUPPORTED_DECLARATION);
+            }
+            ResourceLocation slotGroup = header.identity().slotGroupId();
+            CandidateRules.Kind kind = switch (slotGroup.toString()) {
+                case "xlverswarframe:normal" -> CandidateRules.Kind.NORMAL;
                 case "xlverswarframe:aura" -> CandidateRules.Kind.AURA;
                 case "xlverswarframe:special" -> CandidateRules.Kind.SPECIAL;
                 case "xlverswarframe:arcane" -> CandidateRules.Kind.ARCANE;
@@ -157,8 +164,8 @@ public final class CandidateAdapter implements WorkbenchService {
             contributions.add(new Contribution(i, def.id(), resolved));
             cards.add(card);
             var itemKey = BuiltInRegistries.ITEM.getKey(card.getItem());
-            if (itemKey == null) return new Snapshot(Status.UNKNOWN_CARD);
-            slots.add(new CandidateRules.Slot(unlocked, new CandidateRules.Card(def.id().toString(), itemKey.toString(),
+            if (itemKey == null || !itemKey.equals(slotGroup)) return new Snapshot(Status.UNKNOWN_CARD);
+            slots.add(new CandidateRules.Slot(unlocked, new CandidateRules.Card(def.id().toString(), header.groupKey().toString(),
                     kind, true, quote.actual(), bonus)));
         }
         return switch (CandidateRules.validate(slots, baseCapacity)) {

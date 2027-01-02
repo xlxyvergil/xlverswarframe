@@ -1,0 +1,29 @@
+{
+  "series": "warframe_mod",
+  "translationKey": "item.xlverswarframe.fortitude",
+  "rarity": "minecraft:rare",
+  "icon": "xlverswarframe:item/fortitude",
+  "maxLevel": 3,
+  "xlvlib_modding": {
+    "polarity": "naramon",
+    "capacityCost": 6,
+    "capacityPerLevel": 1
+  },
+  "group": "fortitude",
+  "slotGroup": "xlverswarframe:normal",
+  "xlvlib_attribute_modifiers": [
+    {
+      "id": "xlverswarframe:fortitude/shield_regen",
+      "key": "shield_regen",
+      "attribute": "xlvlib:shield_regen_multiplier",
+      "operation": "add_multiplied_base",
+      "scaling": "fusion_rank",
+      "base": 0.25,
+      "display": {
+        "color": "gold",
+        "scale": 100,
+        "format": "%.0f%%"
+      }
+    }
+  ]
+}

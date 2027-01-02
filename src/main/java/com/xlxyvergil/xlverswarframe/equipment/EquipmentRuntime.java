@@ -111,11 +111,12 @@ public final class EquipmentRuntime implements EquipmentService {
         }
         List<Applied> applied = new ArrayList<>();
         var definition = WarframeVariants.frame(stack);
+        var snapshot = definition == null ? null : CandidateAdapter.read(stack);
+        InstalledMods.refresh(player, snapshot);
         if (definition != null) {
             var raw = WarframeVariants.FRAMES.rawJson(definition.id());
             // A known frame keeps its own stats even if the entire MOD layout is inactive.
             emit(player, applied, "frame/" + definition.id(), StaticAttributeModifiers.resolveFromJson(definition.id(), raw, null));
-            var snapshot = CandidateAdapter.read(stack);
             if (snapshot.status() == CandidateAdapter.Status.OK) {
                 boolean umbral = SetEffects.live(player, UmbralSet.ID).count() >= UmbralSet.TWO_PIECE_COUNT;
                 for (var card : snapshot.contributions()) {
@@ -157,11 +158,19 @@ public final class EquipmentRuntime implements EquipmentService {
     }
 
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent event) {
-        if (event.getEntity() instanceof ServerPlayer player) { WarframeSets.INSTANCE.refresh(player); pushView(player); }
+        if (event.getEntity() instanceof ServerPlayer player) { CatalyzingShields.install(); CardCombat.install(); WarframeSets.INSTANCE.refresh(player); pushView(player); }
     }
 
     @SubscribeEvent public static void respawn(PlayerEvent.PlayerRespawnEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) { WarframeSets.INSTANCE.refresh(player); pushView(player); }
+    }
+
+    @SubscribeEvent public static void logout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) InstalledMods.clear(player);
+    }
+
+    @SubscribeEvent public static void clone(PlayerEvent.Clone event) {
+        if (event.getOriginal() instanceof ServerPlayer player) InstalledMods.clear(player);
     }
 
     // The demo set reads main/off-hand weapon cards; the registrant (this mod) owns that trigger.

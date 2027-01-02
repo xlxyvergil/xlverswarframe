@@ -27,8 +27,8 @@
   "gui.xlverswarframe.details": "Hover for details",
   "gui.xlverswarframe.set": "%s: %s/%s",
   "gui.xlverswarframe.set.umbral": "Umbral set",
-  "itemGroup.xlverswarframe.warframe": "Warframe",
-  "itemGroup.xlverswarframe.cards": "Warframe Cards",
+  "itemGroup.xlverswarframe.warframe": "Warframe Modules",
+  "itemGroup.xlverswarframe.cards": "Warframe Modules: Mods",
   "item.xlverswarframe.warframe": "Unknown Warframe Module",
   "item.xlverswarframe.ash": "Warframe Module: Ash",
   "item.xlverswarframe.vitality": "Vitality",
@@ -132,6 +132,6 @@
   "tooltip.xlverswarframe.card.corrosive_projection": "Nearby enemies on load: -%s%% armor",
   "tooltip.xlverswarframe.card.augur_accord": "Augur set: +10%% damage per equipped member",
   "tooltip.xlverswarframe.slot.normal": "Normal",
-  "tab.xlverswarframe.warframe_shop": "Warframe Shop",
-  "tab.xlverswarframe.card_shop": "Warframe Card Shop"
+  "tab.xlverswarframe.warframe_shop": "Warframe Module Shop",
+  "tab.xlverswarframe.card_shop": "Warframe Modules: Mod Shop"
 }

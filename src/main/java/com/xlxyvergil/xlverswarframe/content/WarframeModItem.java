@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** 战甲改装件：接入 Lib 通用改装件等级、内融核心出售/升级与标准 tooltip 行。 */
+/** 战甲模块：改装件，接入 Lib 通用改装件等级、内融核心出售/升级与标准 tooltip 行。 */
 public final class WarframeModItem extends VariantItem implements ModCardItem {
     public WarframeModItem() {
         super(false);

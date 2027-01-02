@@ -23,7 +23,8 @@ public class Xlverswarframe {
         com.xlxyvergil.xlvlib.modding.ModdingMetadataResolver.requireMetadataFor(MODID);
         WarframeItems.ITEMS.register(modEventBus);
         WarframeMobEffects.EFFECTS.register(modEventBus);
-        WarframeCreativeTab.TABS.register(modEventBus);
+        // 创造页：页的注册、页内排序与页间相邻均由 XLVLib 的 LibCreativeTabs 统一接管
+        WarframeCreativeTab.register();
         WarframeMenus.MENUS.register(modEventBus);
         EquipmentRuntime.ATTACHMENT_TYPES.register(modEventBus);
         WarframeVariants.FRAMES.directory();

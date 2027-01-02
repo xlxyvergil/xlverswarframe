@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/shield_disruption"
+    "layer0": "xlverswarframe:item/shield_disruption",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

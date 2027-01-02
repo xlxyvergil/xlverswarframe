@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/shotgun_amp"
+    "layer0": "xlverswarframe:item/shotgun_amp",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

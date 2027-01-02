@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/armored_agility"
+    "layer0": "xlverswarframe:item/armored_agility",
+    "layer1": "xlverswarframe:item/border_rare"
   }
 }

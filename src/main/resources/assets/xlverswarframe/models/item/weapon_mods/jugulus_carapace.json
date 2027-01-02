@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/jugulus_carapace"
+    "layer0": "xlverswarframe:item/jugulus_carapace",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/vigilante_vigor"
+    "layer0": "xlverswarframe:item/vigilante_vigor",
+    "layer1": "xlverswarframe:item/border_common"
   }
 }

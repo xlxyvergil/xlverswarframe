@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/fortitude"
+    "layer0": "xlverswarframe:item/fortitude",
+    "layer1": "xlverswarframe:item/border_rare"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/ready_steel"
+    "layer0": "xlverswarframe:item/ready_steel",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/vigilante_pursuit"
+    "layer0": "xlverswarframe:item/vigilante_pursuit",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

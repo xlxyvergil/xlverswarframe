@@ -21,14 +21,14 @@
   "gui.xlverswarframe.locked": "装备数据异常：已锁定",
   "gui.xlverswarframe.unknown": "未知战甲",
   "gui.xlverswarframe.remove": "可整件取下",
-  "gui.xlverswarframe.invalid": "MOD 数据异常",
+  "gui.xlverswarframe.invalid": "改装件数据异常",
   "gui.xlverswarframe.base": "基础：%s",
-  "gui.xlverswarframe.cards": "已装 MOD：%s/12",
+  "gui.xlverswarframe.cards": "已装改装件：%s/12",
   "gui.xlverswarframe.details": "悬停查看详情",
   "gui.xlverswarframe.set": "%s：%s/%s",
   "gui.xlverswarframe.set.umbral": "暗影组合",
-  "itemGroup.xlverswarframe.warframe": "战甲",
-  "itemGroup.xlverswarframe.cards": "战甲卡",
+  "itemGroup.xlverswarframe.warframe": "战甲模块",
+  "itemGroup.xlverswarframe.cards": "战甲模块：改装件",
   "item.xlverswarframe.warframe": "未知战甲模块",
   "item.xlverswarframe.ash": "战甲模块：Ash",
   "item.xlverswarframe.vitality": "生命力",
@@ -132,6 +132,6 @@
   "item.xlverswarframe.worthy_comradery": "可靠战友",
   "effect.xlverswarframe.worthy_comradery": "可靠战友",
   "tooltip.xlverswarframe.slot.normal": "普通",
-  "tab.xlverswarframe.warframe_shop": "战甲商店",
-  "tab.xlverswarframe.card_shop": "战甲卡商店"
+  "tab.xlverswarframe.warframe_shop": "战甲模块商店",
+  "tab.xlverswarframe.card_shop": "战甲模块：改装件商店"
 }

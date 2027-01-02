@@ -2,41 +2,54 @@ package com.xlxyvergil.xlverswarframe.content;
 
 import com.xlxyvergil.xlverswarframe.Xlverswarframe;
 import com.xlxyvergil.xlvlib.client.CreativeTabWeaponMods;
-import net.minecraft.core.registries.Registries;
+import com.xlxyvergil.xlvlib.client.LibCreativeTabs;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.registries.RegisterEvent;
 
-@Mod.EventBusSubscriber(modid = Xlverswarframe.MODID, bus = Mod.EventBusSubscriber.Bus.MOD)
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Warframe 的两个创造页（{@code warframe} / {@code cards}）。
+ *
+ * <p>页本身、页内条目排序与页间相邻位置全部交给 {@link LibCreativeTabs}：
+ * 本类只在模组构造期登记「页 id + 标题/图标 + 条目收集器」，不写排序规则，
+ * 也不写 {@code withTabsBefore/withTabsAfter}。</p>
+ */
 public final class WarframeCreativeTab {
-    private static final ResourceLocation WARFRAME_ID = new ResourceLocation(Xlverswarframe.MODID, "warframe");
-    private static final ResourceLocation CARDS_ID = new ResourceLocation(Xlverswarframe.MODID, "cards");
+
+    public static final ResourceLocation WARFRAME_ID = new ResourceLocation(Xlverswarframe.MODID, "warframe");
+    public static final ResourceLocation CARDS_ID = new ResourceLocation(Xlverswarframe.MODID, "cards");
+
     private WarframeCreativeTab() { }
-    @SubscribeEvent public static void register(RegisterEvent event) {
-        if (event.getRegistryKey().equals(Registries.CREATIVE_MODE_TAB)) {
-            event.register(Registries.CREATIVE_MODE_TAB, WARFRAME_ID, WarframeCreativeTab::createWarframe);
-            event.register(Registries.CREATIVE_MODE_TAB, CARDS_ID, WarframeCreativeTab::createCards);
-        }
+
+    /** 在 {@link Xlverswarframe} 构造期调用：把两个页登记进 XLVLib 的统一创造页表。 */
+    public static void register() {
+        LibCreativeTabs.register(WARFRAME_ID,
+                builder -> builder
+                        .title(Component.translatable("itemGroup.xlverswarframe.warframe"))
+                        .icon(() -> new ItemStack(WarframeItems.WARFRAME.get())),
+                WarframeCreativeTab::frameEntries);
+        LibCreativeTabs.register(CARDS_ID,
+                builder -> builder
+                        .title(Component.translatable("itemGroup.xlverswarframe.cards"))
+                        .icon(() -> new ItemStack(WarframeItems.NORMAL.get())),
+                WarframeCreativeTab::cardEntries);
     }
-    private static CreativeModeTab createWarframe() {
-        return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.warframe"))
-                .icon(() -> new ItemStack(WarframeItems.WARFRAME.get()))
-                .displayItems((parameters, output) -> {
-                    CreativeTabWeaponMods.sortedVariants(WarframeVariants.FRAMES, null, WarframeVariants::createFrame)
-                            .forEach(entry -> output.accept(entry.stack()));
-                    output.accept(WarframeItems.REACTOR.get());
-                }).build();
+
+    private static List<ItemStack> frameEntries() {
+        List<ItemStack> stacks = new ArrayList<>();
+        CreativeTabWeaponMods.sortedVariants(WarframeVariants.FRAMES, null, WarframeVariants::createFrame)
+                .forEach(entry -> stacks.add(entry.stack()));
+        stacks.add(new ItemStack(WarframeItems.REACTOR.get()));
+        return stacks;
     }
-    private static CreativeModeTab createCards() {
-        return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.cards"))
-                .icon(() -> new ItemStack(WarframeItems.NORMAL.get()))
-                .displayItems((parameters, output) ->
-                        CreativeTabWeaponMods.sortedVariants(WarframeVariants.MODS, null, WarframeVariants::createMod)
-                                .forEach(entry -> output.accept(entry.stack())))
-                .build();
+
+    private static List<ItemStack> cardEntries() {
+        List<ItemStack> stacks = new ArrayList<>();
+        CreativeTabWeaponMods.sortedVariants(WarframeVariants.MODS, null, WarframeVariants::createMod)
+                .forEach(entry -> stacks.add(entry.stack()));
+        return stacks;
     }
 }

@@ -25,6 +25,8 @@ public class Xlverswarframe {
         com.xlxyvergil.xlverswarframe.config.WarframeConfig.register(FMLJavaModLoadingContext.get());
         bus.addListener(EquipmentRuntime::register);
         WarframeNetwork.register();
+        // 创造页：页的注册、页内排序与页间相邻均由 XLVLib 的 LibCreativeTabs 统一接管
+        com.xlxyvergil.xlverswarframe.content.WarframeCreativeTab.register();
         // [mc:init]
     }
 }

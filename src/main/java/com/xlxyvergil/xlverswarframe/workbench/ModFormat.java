@@ -16,7 +16,7 @@ import java.util.Set;
 final class ModFormat {
     static final String KEY = "xlverswarframe_mods";
     static final String LEVEL = "xlvlib_fusion_level";
-    private static final Set<String> CARD_KEYS = Set.of("xlcc_variant", "xlcc_series", LEVEL);
+    private static final Set<String> CARD_KEYS = Set.of("xlvlib_variant", "xlvlib_series", LEVEL);
     enum State { OK, UNKNOWN_VERSION, CORRUPT, LIMIT }
     record Data(State state, Map<Integer, CompoundTag> cards, Map<Integer, ModdingPolarity> overrides, boolean catalyzed) {
         private Data(State state) { this(state, Map.of(), Map.of(), false); }
@@ -77,13 +77,13 @@ final class ModFormat {
     static boolean validCard(CompoundTag item) {
         if (item.size() != 3 || !item.contains("Count", Tag.TAG_BYTE) || item.getByte("Count") != 1
                 || !(item.get("tag") instanceof CompoundTag tag) || !CARD_KEYS.containsAll(tag.getAllKeys())
-                || !"warframe_mod".equals(tag.getString("xlcc_series"))) return false;
+                || !"warframe_mod".equals(tag.getString("xlvlib_series"))) return false;
         String rawItem = item.getString("id");
         ResourceLocation itemId = ResourceLocation.tryParse(rawItem);
         if (itemId == null || !itemId.toString().equals(rawItem)) return false;
         Item registered = ForgeRegistries.ITEMS.getValue(itemId);
         if (!(registered instanceof WarframeModItem)) return false;
-        String id = tag.getString("xlcc_variant");
+        String id = tag.getString("xlvlib_variant");
         ResourceLocation parsed = ResourceLocation.tryParse(id);
         return parsed != null && parsed.toString().equals(id) && !parsed.getPath().isEmpty()
                 && (!tag.contains(LEVEL) || tag.contains(LEVEL, Tag.TAG_INT) && tag.getInt(LEVEL) >= 0);

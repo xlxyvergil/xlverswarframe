@@ -90,7 +90,7 @@ public final class CandidateAdapter implements WorkbenchService {
     /** Only OK has usable cards or contributions. Even one unknown definition locks the entire layout. */
     public static Snapshot read(ItemStack host) {
         var frame = WarframeVariants.frame(host);
-        if (frame == null || !frame.id().toString().equals(host.getTag().getString("xlcc_variant"))) return new Snapshot(Status.INVALID_HOST);
+        if (frame == null || !frame.id().toString().equals(host.getTag().getString("xlvlib_variant"))) return new Snapshot(Status.INVALID_HOST);
         var stored = ModFormat.read(host.getTag());
         if (stored.state() != ModFormat.State.OK) return new Snapshot(Status.valueOf(stored.state().name()));
         JsonObject layout = WarframeVariants.FRAMES.rawJson(frame.id());

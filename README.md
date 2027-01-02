@@ -66,9 +66,9 @@ Minecraft 1.20.1 · Forge 47.4.13 · Java 17 · modid `xlverswarframe` · 0.1.0 
 获取示例：
 
 ```mcfunction
-/give @s xlverswarframe:warframe{xlcc_variant:"xlverswarframe:ash",xlcc_series:"warframe"}
-/give @s xlverswarframe:vitality{xlcc_variant:"xlverswarframe:vitality",xlcc_series:"warframe_mod",xlvlib_fusion_level:10}
-/give @s xlverswarframe:steel_fiber{xlcc_variant:"xlverswarframe:umbral_fiber",xlcc_series:"warframe_mod",xlvlib_fusion_level:10}
+/give @s xlverswarframe:warframe{xlvlib_variant:"xlverswarframe:ash",xlvlib_series:"warframe"}
+/give @s xlverswarframe:vitality{xlvlib_variant:"xlverswarframe:vitality",xlvlib_series:"warframe_mod",xlvlib_fusion_level:10}
+/give @s xlverswarframe:steel_fiber{xlvlib_variant:"xlverswarframe:umbral_fiber",xlvlib_series:"warframe_mod",xlvlib_fusion_level:10}
 /give @s xlvlib:forma 1
 /give @s xlverswarframe:orokin_reactor 1
 /give @s xlvlib:teshin_workbench

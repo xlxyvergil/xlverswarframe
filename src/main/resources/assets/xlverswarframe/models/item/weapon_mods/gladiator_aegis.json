@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/gladiator_aegis"
+    "layer0": "xlverswarframe:item/gladiator_aegis",
+    "layer1": "xlverswarframe:item/border_common"
   }
 }

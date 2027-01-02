@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/primed_fast_deflection"
+    "layer0": "xlverswarframe:item/primed_fast_deflection",
+    "layer1": "xlverswarframe:item/border_epic"
   }
 }

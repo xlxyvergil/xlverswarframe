@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/aviator"
+    "layer0": "xlverswarframe:item/aviator",
+    "layer1": "xlverswarframe:item/border_common"
   }
 }

@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/evasive_recovery"
+    "layer0": "xlverswarframe:item/evasive_recovery",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

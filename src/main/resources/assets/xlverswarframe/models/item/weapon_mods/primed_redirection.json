@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/primed_redirection"
+    "layer0": "xlverswarframe:item/primed_redirection",
+    "layer1": "xlverswarframe:item/border_epic"
   }
 }

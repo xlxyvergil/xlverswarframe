@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/rush"
+    "layer0": "xlverswarframe:item/rush",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

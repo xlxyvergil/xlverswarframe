@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/gladiator_resolve"
+    "layer0": "xlverswarframe:item/gladiator_resolve",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

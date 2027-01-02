@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/enemy_radar"
+    "layer0": "xlverswarframe:item/enemy_radar",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

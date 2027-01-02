@@ -1,6 +1,7 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "xlverswarframe:item/dreamers_bond"
+    "layer0": "xlverswarframe:item/dreamers_bond",
+    "layer1": "xlverswarframe:item/border_uncommon"
   }
 }

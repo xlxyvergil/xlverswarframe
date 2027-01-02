@@ -1,7 +1,15 @@
 {
   "parent": "minecraft:item/generated",
-  "textures": {"layer0": "minecraft:item/netherite_chestplate"},
+  "textures": {
+    "layer0": "xlverswarframe:item/ash",
+    "layer1": "xlverswarframe:item/border_rare"
+  },
   "overrides": [
-    {"predicate": {"xlverswarframe:variant": 3}, "model": "minecraft:item/netherite_chestplate"}
+    {
+      "predicate": {
+        "xlverswarframe:variant": 3
+      },
+      "model": "xlverswarframe:item/warframes/ash"
+    }
   ]
 }

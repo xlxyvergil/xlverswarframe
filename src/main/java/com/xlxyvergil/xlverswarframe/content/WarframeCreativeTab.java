@@ -12,20 +12,28 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public final class WarframeCreativeTab {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, Xlverswarframe.MODID);
-    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> MAIN =
-            TABS.register("main", WarframeCreativeTab::create);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> WARFRAME =
+            TABS.register("warframe", WarframeCreativeTab::createWarframe);
+    public static final DeferredHolder<CreativeModeTab, CreativeModeTab> CARDS =
+            TABS.register("cards", WarframeCreativeTab::createCards);
 
     private WarframeCreativeTab() { }
 
-    private static CreativeModeTab create() {
-        return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.main"))
+    private static CreativeModeTab createWarframe() {
+        return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.warframe"))
                 .icon(() -> new ItemStack(WarframeItems.WARFRAME.get()))
                 .displayItems((parameters, output) -> {
                     CreativeTabWeaponMods.sortedVariants(WarframeVariants.FRAMES, null, WarframeVariants::createFrame)
                             .forEach(entry -> output.accept(entry.stack()));
-                    CreativeTabWeaponMods.sortedVariants(WarframeVariants.MODS, null, WarframeVariants::createMod)
-                            .forEach(entry -> output.accept(entry.stack()));
                     output.accept(WarframeItems.REACTOR.get());
                 }).build();
+    }
+    private static CreativeModeTab createCards() {
+        return CreativeModeTab.builder().title(Component.translatable("itemGroup.xlverswarframe.cards"))
+                .icon(() -> new ItemStack(WarframeItems.NORMAL.get()))
+                .displayItems((parameters, output) ->
+                        CreativeTabWeaponMods.sortedVariants(WarframeVariants.MODS, null, WarframeVariants::createMod)
+                                .forEach(entry -> output.accept(entry.stack())))
+                .build();
     }
 }
